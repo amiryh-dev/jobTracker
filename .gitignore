@@ -3,3 +3,8 @@ dist
 .env
 .vercel
 .DS_Store
+cypress/videos
+cypress/screenshots
+.claude
+
+docs

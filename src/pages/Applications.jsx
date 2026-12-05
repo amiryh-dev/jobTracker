@@ -42,7 +42,7 @@ export default function Applications() {
         <div className="chips">
           {[{ key: '' }, ...STATUSES].map((s) => (
             <button key={s.key} className={`chip${status === s.key ? ' on' : ''}`} onClick={() => setStatus(s.key)}>
-              {s.key || 'All'} <span className="chip-n">{s.key ? jobs.filter((j) => j.status === s.key).length : jobs.length}</span>
+              {s.label || 'All'} <span className="chip-n">{s.key ? jobs.filter((j) => j.status === s.key).length : jobs.length}</span>
             </button>
           ))}
         </div>
@@ -50,7 +50,7 @@ export default function Applications() {
         <select value={sort} onChange={(e) => setSort(e.target.value)} aria-label="Sort">
           <option value="date-desc">Newest first</option>
           <option value="date-asc">Oldest first</option>
-          <option value="company">Company A–Z</option>
+          <option value="company">Company A to Z</option>
           <option value="salary">Highest salary</option>
         </select>
         <button className="btn" onClick={() => { exportCSV(jobs); showToast('CSV downloaded'); }} disabled={!jobs.length}>

@@ -76,13 +76,13 @@ export default function JobForm({ job, onClose }) {
         </div>
       ) : (
         <form className="modal" onSubmit={submit} noValidate>
-          <h2>{isEdit ? `Edit ${job.company}` : 'Add application'}</h2>
+          <h2>{isEdit ? `Edit ${job.company}` : 'Add job'}</h2>
           <div className="form-grid">
             <label>Company<input name="company" value={form.company} onChange={set} autoFocus /></label>
             <label>Role<input name="position" value={form.position} onChange={set} /></label>
             <label>Status
               <select name="status" value={form.status} onChange={set}>
-                {STATUSES.map((s) => <option key={s.key}>{s.key}</option>)}
+                {STATUSES.map((s) => <option key={s.key} value={s.key}>{s.label}</option>)}
               </select>
             </label>
             <label>Date applied<input type="date" name="appliedDate" value={form.appliedDate} onChange={set} /></label>
@@ -95,7 +95,7 @@ export default function JobForm({ job, onClose }) {
                 {INTERVIEW_TYPES.map((t) => <option key={t}>{t}</option>)}
               </select>
             </label>
-            <label>Follow-up date<input type="date" name="followUpDate" value={form.followUpDate} onChange={set} /></label>
+            <label>Follow up date<input type="date" name="followUpDate" value={form.followUpDate} onChange={set} /></label>
             <label>Job posting link<input name="jobLink" value={form.jobLink} onChange={set} placeholder="https://" /></label>
             <label className="full">Recruiter<input name="contact" value={form.contact} onChange={set} placeholder="Name and email" /></label>
             <label className="full">Notes<textarea name="notes" rows="3" value={form.notes} onChange={set} /></label>

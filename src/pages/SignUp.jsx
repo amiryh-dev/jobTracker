@@ -1,11 +1,13 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext.jsx';
 import AuthLayout from './AuthLayout.jsx';
+import Icon from '../components/Icon.jsx';
 
 export default function SignUp() {
   const { signUp } = useAuth();
-  const [form, setForm] = useState({ name: '', email: '', password: '', confirm: '' });
+  const location = useLocation();
+  const [form, setForm] = useState({ name: '', email: location.state?.email || '', password: '', confirm: '' });
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
 
@@ -30,7 +32,7 @@ export default function SignUp() {
 
   return (
     <AuthLayout>
-      <form className="auth-card" onSubmit={submit} noValidate>
+      <form className="auth-card glass" onSubmit={submit} noValidate>
         <h2>Create your account</h2>
         <p className="muted">It takes less than a minute.</p>
         <label>Full name<input name="name" autoComplete="name" value={form.name} onChange={set} autoFocus /></label>
@@ -40,6 +42,7 @@ export default function SignUp() {
         <div className="err" role="alert">{error}</div>
         <button className="btn primary block" disabled={busy}>{busy ? 'Creating account…' : 'Create account'}</button>
         <p className="switch">Already have an account? <Link to="/signin">Sign in</Link></p>
+        <Link to="/" className="back-home"><Icon name="arrow-left" />Back to home</Link>
       </form>
     </AuthLayout>
   );
