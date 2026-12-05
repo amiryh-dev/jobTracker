@@ -8,7 +8,8 @@
     "dev:api": "node --watch server/dev.js",
     "dev:web": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test": "vitest run"
   },
   "dependencies": {
     "bcryptjs": "^2.4.3",
@@ -20,10 +21,14 @@
     "react-router-dom": "^6.28.0"
   },
   "devDependencies": {
+    "@testing-library/dom": "^10.4.0",
+    "@testing-library/react": "^16.3.0",
     "@vitejs/plugin-react": "^4.3.3",
     "concurrently": "^9.1.0",
     "dotenv": "^16.4.5",
-    "vite": "^5.4.11"
+    "jsdom": "^26.1.0",
+    "vite": "^5.4.11",
+    "vitest": "^3.2.6"
   },
   "engines": {
     "node": ">=18"
