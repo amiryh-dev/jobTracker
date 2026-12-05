@@ -1,0 +1,48 @@
+DevTools listening on ws://127.0.0.1:49885/devtools/browser/0cecf3bd-8746-4f66-acbd-d60b70e8abce
+================================================================================
+  (Run Starting)
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Cypress:        13.17.0                                                                        │
+  │ Browser:        Electron 118 (headless)                                                        │
+  │ Node Version:   v22.17.0 (/usr/local/bin/node)                                                 │
+  │ Specs:          1 found (job-tracker.cy.js)                                                    │
+  │ Searched:       cypress/e2e/**/*.cy.js                                                         │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+────────────────────────────────────────────────────────────────────────────────────────────────────
+  Running:  job-tracker.cy.js                                                               (1 of 1)
+  Job Tracker: full user journey
+    ✓ lands on the home page with the team logo and sign up options (16827ms)
+    ✓ signs up, manages an application end to end, and deletes the account (7926ms)
+    ✓ cannot sign in to the deleted account (1112ms)
+  3 passing (26s)
+  (Results)
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        3                                                                                │
+  │ Passing:      3                                                                                │
+  │ Failing:      0                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  4                                                                                │
+  │ Video:        true                                                                             │
+  │ Duration:     26 seconds                                                                       │
+  │ Spec Ran:     job-tracker.cy.js                                                                │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+  (Screenshots)
+  -  /Users/amyou/Desktop/WebDevelopment/project1/job-tracker/cypress/screenshots/job    (2560x9362)
+     -tracker.cy.js/01-landing.png                                                                  
+  -  /Users/amyou/Desktop/WebDevelopment/project1/job-tracker/cypress/screenshots/job    (2560x1440)
+     -tracker.cy.js/02-empty-dashboard.png                                                          
+  -  /Users/amyou/Desktop/WebDevelopment/project1/job-tracker/cypress/screenshots/job    (2560x1440)
+     -tracker.cy.js/03-board-after-drag.png                                                         
+  -  /Users/amyou/Desktop/WebDevelopment/project1/job-tracker/cypress/screenshots/job    (2560x1440)
+     -tracker.cy.js/04-after-account-delete.png                                                     
+  (Video)
+  -  Started compressing: Compressing to 32 CRF                                                     
+  -  Finished compressing: 3 seconds                                                 
+================================================================================
+  (Run Finished)
+       Spec                                              Tests  Passing  Failing  Pending  Skipped  
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ ✔  job-tracker.cy.js                        00:26        3        3        -        -        - │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+    ✔  All specs passed!                        00:26        3        3        -        -        -  

@@ -1,9 +1,9 @@
 import { useJobs } from '../context/JobsContext.jsx';
-import { colorOf, fmtDate, isLate, logoColor } from '../lib/helpers.js';
+import { colorOf, fmtDate, isLate, labelOf, logoColor } from '../lib/helpers.js';
 
 export function StatusTag({ status }) {
   return (
-    <span className="status"><i style={{ background: colorOf(status) }} />{status}</span>
+    <span className="status"><i style={{ background: colorOf(status) }} />{labelOf(status)}</span>
   );
 }
 
@@ -22,7 +22,7 @@ export default function JobsTable({ rows, compact = false }) {
   if (!rows.length) {
     return (
       <div className="empty" style={{ padding: '28px 14px' }}>
-        No applications match. Try another filter, or add one with Add application.
+        No applications match. Try another filter, or add one with Add job.
       </div>
     );
   }
@@ -36,7 +36,7 @@ export default function JobsTable({ rows, compact = false }) {
           <th className="hide-sm">Applied</th>
           {!compact && <th className="hide-sm">Location</th>}
           {!compact && <th className="hide-sm">Salary</th>}
-          <th>Follow-up</th>
+          <th>Follow up</th>
         </tr>
       </thead>
       <tbody>

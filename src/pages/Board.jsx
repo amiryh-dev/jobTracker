@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { useJobs } from '../context/JobsContext.jsx';
-import { STATUSES, isLate } from '../lib/helpers.js';
+import JobCard from '../components/JobCard.jsx';
+import { STATUSES } from '../lib/helpers.js';
+import Icon from '../components/Icon.jsx';
 
 export default function Board() {
   const { jobs, matchesSearch, updateJob, setEditing, showToast } = useJobs();
@@ -13,7 +15,7 @@ export default function Board() {
     setDragId('');
     if (!job || job.status === status) return;
     try {
-      await updateJob(job.id, { status }, `Moved ${job.company} to ${status}`);
+      await updateJob(job.id, { status }, `Moved ${job.company} to ${STATUSES.find((s) => s.key === status).label}`);
     } catch (err) {
       showToast(err.message);
     }
@@ -24,24 +26,19 @@ export default function Board() {
       {STATUSES.map((s) => {
         const items = jobs.filter((j) => j.status === s.key && matchesSearch(j));
         return (
-          <div key={s.key} className={`col${over === s.key ? ' over' : ''}`}
+          <section key={s.key} className={`col glass${over === s.key ? ' over' : ''}`} aria-label={`${s.label} column`}
             onDragOver={(e) => { e.preventDefault(); setOver(s.key); }}
             onDragLeave={() => setOver('')}
             onDrop={(e) => { e.preventDefault(); drop(s.key); }}>
-            <h3><i style={{ background: s.color }} />{s.key}<span>{items.length}</span></h3>
+            <h3><i style={{ background: s.color }} />{s.label}<span>{items.length}</span></h3>
             {items.length ? items.map((j) => (
-              <div key={j.id} className={`card${dragId === j.id ? ' dragging' : ''}`} draggable tabIndex={0}
-                onDragStart={() => setDragId(j.id)} onDragEnd={() => setDragId('')}
-                onClick={() => setEditing(j)} onKeyDown={(e) => e.key === 'Enter' && setEditing(j)}>
-                <b>{j.company}</b>
-                <span>{j.position}</span>
-                <div className="meta">
-                  <span>{j.location}</span>
-                  {isLate(j) && <span className="late-text">Follow up</span>}
-                </div>
-              </div>
+              <JobCard key={j.id} job={j} onOpen={setEditing} dragging={dragId === j.id}
+                dragProps={{ draggable: true, onDragStart: () => setDragId(j.id), onDragEnd: () => setDragId('') }} />
             )) : <div className="drop-hint">Drag a card here</div>}
-          </div>
+            {s.key === 'Wishlist' && (
+              <button className="add-card" onClick={() => setEditing({ status: 'Wishlist' })}><Icon name="plus" />Add job</button>
+            )}
+          </section>
         );
       })}
     </div>

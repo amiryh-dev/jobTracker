@@ -1,11 +1,27 @@
-import { Link, useNavigate } from 'react-router-dom';
+import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { useJobs } from '../context/JobsContext.jsx';
+import JobCard from '../components/JobCard.jsx';
 import JobsTable from '../components/JobsTable.jsx';
-import { STATUSES, daysFrom, fmtDate, isOpen, needsFollowUp, toISO } from '../lib/helpers.js';
+import { STATUSES, daysFrom, fmtDate, needsFollowUp, toISO, weekStart } from '../lib/helpers.js';
+import Icon from '../components/Icon.jsx';
 
-function WeeklyChart({ jobs }) {
+const BOARD_COLUMNS = STATUSES.filter((s) => s.key !== 'Rejected');
+
+function Stat({ label, value, icon, tone, tint = '', note, noteTone = '' }) {
+  return (
+    <section className={`stat glass ${tint}`}>
+      <div className="label">{label}</div>
+      <span className={`tile ${tone}`}><Icon name={icon} fill /></span>
+      <div className="num">{value}</div>
+      {note && <span className={`pill ${noteTone}`}>{note}</span>}
+    </section>
+  );
+}
+
+function WeekBars({ jobs }) {
   const weeks = [];
-  for (let w = 7; w >= 0; w--) {
+  for (let w = 3; w >= 0; w--) {
     const end = new Date();
     end.setDate(end.getDate() - w * 7);
     const start = new Date(end);
@@ -14,116 +30,149 @@ function WeeklyChart({ jobs }) {
     const b = toISO(end);
     weeks.push({ label: fmtDate(a), n: jobs.filter((j) => j.appliedDate && j.appliedDate >= a && j.appliedDate <= b).length });
   }
-  const W = 560, H = 250, pad = 26, plot = H - 50;
-  const bw = (W - pad * 2) / weeks.length;
-  const top = Math.max(3, ...weeks.map((w) => w.n));
-
+  const top = Math.max(1, ...weeks.map((w) => w.n));
   return (
-    <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Applications per week">
-      {[0, 0.5, 1].map((f) => (
-        <line key={f} x1={pad} x2={W - pad} y1={20 + plot * (1 - f)} y2={20 + plot * (1 - f)} stroke="var(--line)" />
+    <div className="bars" role="img" aria-label={`Applications per week: ${weeks.map((w) => `${w.label} ${w.n}`).join(', ')}`}>
+      {weeks.map((w, i) => (
+        <div key={w.label} className={`b${i === weeks.length - 1 ? ' now' : ''}`} title={`${w.n} applied`}>
+          <i style={{ height: `${Math.max(8, (w.n / top) * 100)}%`, animationDelay: `${i * 80}ms` }} />
+          <span>{w.label}</span>
+        </div>
       ))}
-      {weeks.map((w, i) => {
-        const h = (plot * w.n) / top;
-        const x = pad + i * bw + bw * 0.22;
-        const y = 20 + plot - h;
-        const last = i === weeks.length - 1;
-        return (
-          <g key={i}>
-            <rect x={x} y={y} width={bw * 0.56} height={Math.max(h, 2)} rx="5"
-              fill={last ? 'var(--teal)' : 'var(--teal-soft)'} stroke={last ? 'none' : 'var(--teal)'} strokeOpacity=".35" />
-            {w.n > 0 && <text className="val" x={x + bw * 0.28} y={y - 6} textAnchor="middle">{w.n}</text>}
-            <text className="lbl" x={x + bw * 0.28} y={H - 10} textAnchor="middle">{last ? 'This week' : w.label}</text>
-          </g>
-        );
-      })}
-    </svg>
+    </div>
   );
 }
 
 export default function Dashboard() {
   const { jobs, setEditing } = useJobs();
-  const navigate = useNavigate();
+  const [view, setView] = useState('board');
 
   if (!jobs.length) {
     return (
       <div className="panel welcome">
         <h2>Add your first application</h2>
-        <p className="muted">Save a job you applied to, or one you plan to apply to. Your pipeline, follow-ups and weekly progress will show up here.</p>
-        <button className="btn primary" onClick={() => setEditing({})}>Add application</button>
+        <p className="muted">Save a job you applied to, or one you plan to apply to. Your board, interviews and weekly progress show up here.</p>
+        <button className="btn primary" onClick={() => setEditing({})}><Icon name="plus" />Add job</button>
       </div>
     );
   }
 
   const count = (k) => jobs.filter((j) => j.status === k).length;
-  const sent = jobs.filter((j) => j.status !== 'Wishlist').length;
-  const reached = count('Interview') + count('Offer');
-  const max = Math.max(1, ...STATUSES.map((s) => count(s.key)));
-  const conv = {
-    Wishlist: 'Saved, not sent yet',
-    Applied: `${sent} sent in total`,
-    Interview: sent ? `${Math.round((reached / sent) * 100)}% of sent reached interview` : '',
-    Offer: reached ? `${Math.round((count('Offer') / reached) * 100)}% of interviews became offers` : '',
-    Rejected: 'Closed',
-  };
+  const sent = jobs.filter((j) => j.status !== 'Wishlist');
+  const sentThisWeek = jobs.filter((j) => j.appliedDate && j.appliedDate >= weekStart()).length;
+  const replied = count('Interview') + count('Offer') + count('Rejected');
+  const rate = sent.length ? ((replied / sent.length) * 100).toFixed(1) : '0.0';
 
-  const followUps = jobs.filter(needsFollowUp).sort((a, b) => a.followUpDate.localeCompare(b.followUpDate));
-  const recent = [...jobs].sort((a, b) => (b.createdAt || '').localeCompare(a.createdAt || '')).slice(0, 5);
+  const upcoming = jobs
+    .filter((j) => j.interviewDate && daysFrom(j.interviewDate) >= 0)
+    .sort((a, b) => a.interviewDate.localeCompare(b.interviewDate));
+  const next = upcoming[0];
+  const nextDay = next && new Date(`${next.interviewDate}T00:00`).toLocaleDateString('en-CA', { weekday: 'short' });
+
+  const latestOffer = jobs.filter((j) => j.status === 'Offer').sort((a, b) => (b.updatedAt || '').localeCompare(a.updatedAt || ''))[0];
+
+  const followUp = jobs.filter(needsFollowUp).sort((a, b) => a.followUpDate.localeCompare(b.followUpDate))[0];
+  const sinceApplied = followUp?.appliedDate ? -daysFrom(followUp.appliedDate) : null;
+
+  const recent = [...jobs].sort((a, b) => (b.createdAt || '').localeCompare(a.createdAt || ''));
 
   return (
     <>
-      <section className="pipeline">
-        <div className="pipeline-head">
-          <h2>Your pipeline</h2>
-          <span>{jobs.filter(isOpen).length} active of {jobs.length}</span>
-        </div>
-        <div className="stages">
-          {STATUSES.map((s, i) => (
-            <button key={s.key} className={`stage${s.key === 'Rejected' ? ' closed' : ''}`}
-              onClick={() => navigate(`/applications?status=${s.key}`)} aria-label={`Show ${s.key} applications`}>
-              <div className="n">{count(s.key)}</div>
-              <div className="name"><span className="dot" style={{ background: s.color }} />{s.key}</div>
-              <div className="track">
-                <div className="fill" style={{ width: `${(count(s.key) / max) * 100}%`, background: s.color, animationDelay: `${i * 70}ms` }} />
-              </div>
-              <div className="conv">{conv[s.key]}</div>
-            </button>
-          ))}
-        </div>
-      </section>
-
-      <div className="row">
-        <section className="panel chart">
-          <h3>Applications per week</h3>
-          <p className="sub">Last 8 weeks, by date applied</p>
-          <WeeklyChart jobs={jobs} />
-        </section>
-        <section className="panel">
-          <h3>Follow up</h3>
-          <p className="sub">Overdue or due in the next 7 days</p>
-          {followUps.length ? followUps.map((j) => {
-            const d = daysFrom(j.followUpDate);
-            const when = d < 0 ? `${-d}d late` : d === 0 ? 'Today' : `in ${d}d`;
-            return (
-              <div key={j.id} className={`fu${d <= 0 ? ' late' : ''}`} tabIndex={0}
-                onClick={() => setEditing(j)} onKeyDown={(e) => e.key === 'Enter' && setEditing(j)}>
-                <div className="when"><b>{new Date(`${j.followUpDate}T00:00`).getDate()}</b><small>{when}</small></div>
-                <div className="who"><b>{j.company}</b><span>{j.position}</span></div>
-              </div>
-            );
-          }) : (
-            <div className="empty">No follow-ups this week. Set a follow-up date on an application to see it here.</div>
-          )}
-        </section>
+      <div className="stats">
+        <Stat label="Applied" value={sent.length} icon="paper-plane-tilt" tone="blue" tint="tint-blue"
+          note={sentThisWeek ? `+${sentThisWeek} this week` : 'None this week yet'} noteTone={sentThisWeek ? 'green' : ''} />
+        <Stat label="Response rate" value={`${rate}%`} icon="chat-centered-text" tone="purple"
+          note={`${replied} of ${sent.length} replied`} />
+        <Stat label="Interviews" value={upcoming.length} icon="calendar-blank" tone="orange"
+          note={next ? `Next on ${nextDay}` : 'None booked'} />
+        <Stat label="Offers" value={count('Offer')} icon="check-circle" tone="green" tint="tint-purple"
+          note={latestOffer ? latestOffer.company : 'Keep going'} noteTone={latestOffer ? 'green' : ''} />
       </div>
 
-      <section className="panel">
-        <div className="panel-head">
-          <div><h3>Recent applications</h3><p className="sub">The five you added most recently</p></div>
-          <Link className="link" to="/applications">See all</Link>
+      <div className="dash">
+        <section className="panel">
+          <div className="panel-head">
+            <h3>Applications</h3>
+            <div className="seg" role="tablist" aria-label="View">
+              <button role="tab" aria-selected={view === 'board'} className={view === 'board' ? 'on' : ''} onClick={() => setView('board')}>Board</button>
+              <button role="tab" aria-selected={view === 'list'} className={view === 'list' ? 'on' : ''} onClick={() => setView('list')}>List</button>
+            </div>
+          </div>
+
+          {view === 'board' ? (
+            <div className="kanban">
+              {BOARD_COLUMNS.map((s) => {
+                const items = jobs.filter((j) => j.status === s.key);
+                return (
+                  <div key={s.key} className="kcol">
+                    <div className="kcol-head"><i style={{ background: s.color }} />{s.label}<span>{items.length}</span></div>
+                    {items.slice(0, 3).map((j) => <JobCard key={j.id} job={j} onOpen={setEditing} />)}
+                    {items.length > 3 && <Link className="link" to="/board" style={{ display: 'block', padding: '4px 8px' }}>{items.length - 3} more on the board</Link>}
+                    {s.key === 'Wishlist' && (
+                      <button className="add-card" onClick={() => setEditing({ status: 'Wishlist' })}><Icon name="plus" />Add job</button>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          ) : (
+            <>
+              <JobsTable rows={recent.slice(0, 8)} compact />
+              <Link className="link" to="/applications" style={{ display: 'inline-block', marginTop: 16 }}>See all {jobs.length} applications</Link>
+            </>
+          )}
+        </section>
+
+        <div className="dash-side">
+          <section className="panel">
+            <div className="panel-head" style={{ marginBottom: 12 }}>
+              <h3>Upcoming</h3>
+              <Link className="link" to="/interviews">See all</Link>
+            </div>
+            {upcoming.length ? upcoming.slice(0, 3).map((j) => {
+              const d = new Date(`${j.interviewDate}T00:00`);
+              return (
+                <div key={j.id} className="up" tabIndex={0} onClick={() => setEditing(j)} onKeyDown={(e) => e.key === 'Enter' && setEditing(j)}>
+                  <div className="day">
+                    <small>{d.toLocaleDateString('en-CA', { weekday: 'short' })}</small>
+                    <b>{d.getDate()}</b>
+                  </div>
+                  <div className="who">
+                    <b>{j.company}</b>
+                    <span>{[j.interviewType, j.position].filter(Boolean).join(' · ')}</span>
+                  </div>
+                  <Icon name="caret-right" />
+                </div>
+              );
+            }) : <p className="empty">No interviews booked. Add an interview date to an application to see it here.</p>}
+          </section>
+
+          <section className="panel">
+            <div className="panel-head" style={{ marginBottom: 0 }}>
+              <h3>This month</h3>
+              <span className="caption-4 muted">Applications per week</span>
+            </div>
+            <WeekBars jobs={jobs} />
+          </section>
+
+          {followUp ? (
+            <section className="nudge">
+              <h3>Follow up with {followUp.company}</h3>
+              <p>
+                {sinceApplied !== null && sinceApplied > 0
+                  ? `It has been ${sinceApplied} days since you applied. A short note to the recruiter can help.`
+                  : `Your follow up date is ${fmtDate(followUp.followUpDate)}. A short note to the recruiter can help.`}
+              </p>
+              <button className="btn" onClick={() => setEditing(followUp)}>Open application</button>
+            </section>
+          ) : (
+            <section className="nudge calm">
+              <h3>No follow ups due</h3>
+              <p>Set a follow up date on an application and it will show up here a week ahead.</p>
+            </section>
+          )}
         </div>
-        <JobsTable rows={recent} compact />
-      </section>
+      </div>
     </>
   );
 }

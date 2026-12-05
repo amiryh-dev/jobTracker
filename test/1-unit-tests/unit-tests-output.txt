@@ -1,0 +1,41 @@
+
+ RUN  v2.1.9 /Users/amyou/Desktop/WebDevelopment/project1/job-tracker
+
+ ✓ server/test/auth.test.js > requireAuth middleware > lets a valid token through and sets req.userId
+ ✓ server/test/auth.test.js > requireAuth middleware > returns 401 without a token
+ ✓ server/test/auth.test.js > requireAuth middleware > returns 401 for a token signed with another secret
+ ✓ server/test/auth.test.js > requireAuth middleware > signs tokens that expire after 7 days
+ ✓ server/test/models.test.js > Job model > accepts a minimal valid job and defaults the status to Applied
+ ✓ server/test/models.test.js > Job model > requires a company and a role
+ ✓ server/test/models.test.js > Job model > only allows the five pipeline statuses
+ ✓ server/test/models.test.js > Job model > stores dates as YYYY-MM-DD
+ ✓ server/test/models.test.js > Job model > requires job links to start with http or https
+ ✓ server/test/models.test.js > Job model > hides internal fields when sent to the client
+ ✓ server/test/models.test.js > User model > rejects an invalid email and a short password
+ ✓ server/test/models.test.js > User model > lowercases the email
+ ✓ server/test/models.test.js > User model > never includes the password in JSON output
+ ✓ src/lib/helpers.test.js > status helpers > shows "Saved" for the Wishlist status stored by the API
+ ✓ src/lib/helpers.test.js > status helpers > gives every status a color
+ ✓ src/lib/helpers.test.js > status helpers > treats Offer and Rejected as closed
+ ✓ src/lib/helpers.test.js > date helpers > formats YYYY-MM-DD without shifting the day
+ ✓ src/lib/helpers.test.js > date helpers > counts days from today
+ ✓ src/lib/helpers.test.js > follow up rules > flags an open application whose follow up date has passed
+ ✓ src/lib/helpers.test.js > follow up rules > lists follow ups due within the next 7 days
+ ✓ src/components/JobCard.test.jsx > <JobCard /> > shows the company, role, location and applied date
+ ✓ src/components/JobCard.test.jsx > <JobCard /> > marks an offer as received
+ ✓ src/components/JobCard.test.jsx > <JobCard /> > shows "Follow up" when the follow up date has passed
+ ✓ src/components/JobCard.test.jsx > <JobCard /> > opens the application on click and on Enter
+ ✓ server/test/models.test.js > User model > checks a password against its bcrypt hash
+
+ ✓ src/pages/SignIn.test.jsx > <SignIn /> page > asks for both fields before calling the API
+
+ ✓ src/pages/Landing.test.jsx > <Landing /> page > shows the site name, team logo and main call to action
+ ✓ src/pages/SignIn.test.jsx > <SignIn /> page > sends the email and password to signIn
+ ✓ src/pages/Landing.test.jsx > <Landing /> page > rejects an invalid email in the bottom form
+ ✓ src/pages/SignIn.test.jsx > <SignIn /> page > shows the server error when sign in fails
+ ✓ src/pages/Landing.test.jsx > <Landing /> page > passes a valid email on to the sign up page
+
+ Test Files  6 passed (6)
+      Tests  31 passed (31)
+   Start at  17:46:06
+   Duration  921ms (transform 142ms, setup 557ms, collect 549ms, tests 750ms, environment 1.16s, prepare 336ms)
