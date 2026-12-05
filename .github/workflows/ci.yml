@@ -1,5 +1,5 @@
 # Continuous integration: every push and pull request runs the unit tests and a production build.
-# Vercel handles continuous deployment: merging into main redeploys the live site.
+# Vercel handles continuous deployment: merging into production redeploys the live site.
 name: CI
 
 on:
