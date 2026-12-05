@@ -1,0 +1,23 @@
+# Continuous integration: every push and pull request runs the unit tests and a production build.
+# Vercel handles continuous deployment: merging into main redeploys the live site.
+name: CI
+
+on:
+  push:
+    branches: [main, production]
+  pull_request:
+
+jobs:
+  test-and-build:
+    runs-on: ubuntu-latest
+    env:
+      CYPRESS_INSTALL_BINARY: 0 # Cypress E2E runs locally against the real API, not in CI
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run build

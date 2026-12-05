@@ -1,11 +1,12 @@
 import { useState } from 'react';
 import { useAuth } from '../context/AuthContext.jsx';
 import { useJobs } from '../context/JobsContext.jsx';
+import Icon from '../components/Icon.jsx';
 
 // Profile page: Read (GET /api/users/me via auth), Update (PUT /api/users/me)
 // and Delete (DELETE /api/users/me) for the signed-in user.
 export default function Profile() {
-  const { user, updateProfile, deleteAccount } = useAuth();
+  const { user, updateProfile, deleteAccount, signOut } = useAuth();
   const { jobs, showToast } = useJobs();
 
   // ----- Account details -----
@@ -90,6 +91,9 @@ export default function Profile() {
             <h3>{user.name}</h3>
             <p className="muted">{user.email} · {jobs.length} applications saved</p>
           </div>
+          <button type="button" className="btn" style={{ marginLeft: 'auto' }} onClick={signOut}>
+            <Icon name="sign-out" />Sign out
+          </button>
         </div>
       </div>
 

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext.jsx';
 import AuthLayout from './AuthLayout.jsx';
+import Icon from '../components/Icon.jsx';
 
 export default function SignIn() {
   const { signIn } = useAuth();
@@ -25,7 +26,7 @@ export default function SignIn() {
 
   return (
     <AuthLayout>
-      <form className="auth-card" onSubmit={submit} noValidate>
+      <form className="auth-card glass" onSubmit={submit} noValidate>
         <h2>Sign in</h2>
         <p className="muted">Welcome back. Pick up where you left off.</p>
         <label>Email<input type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} autoFocus /></label>
@@ -33,6 +34,7 @@ export default function SignIn() {
         <div className="err" role="alert">{error}</div>
         <button className="btn primary block" disabled={busy}>{busy ? 'Signing in…' : 'Sign in'}</button>
         <p className="switch">New here? <Link to="/signup">Create an account</Link></p>
+        <Link to="/" className="back-home"><Icon name="arrow-left" />Back to home</Link>
       </form>
     </AuthLayout>
   );

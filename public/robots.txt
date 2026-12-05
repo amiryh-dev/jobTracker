@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /board
+Disallow: /applications
+Disallow: /interviews
+Disallow: /profile
