@@ -51,7 +51,7 @@ export default function Layout() {
             <CalendarIcon /><span>Interviews</span>
             {upcoming > 0 && <span className="badge">{upcoming}</span>}
           </NavLink>
-          <NavLink to="/profile"><UserIcon /><span>Profile</span></NavLink>
+          <NavLink to="/profile"><UserIcon /><span>My Profile</span></NavLink>
         </nav>
         <div className="spacer" />
         <button className="theme" onClick={() => setDark((d) => !d)}>{dark ? 'Light mode' : 'Dark mode'}</button>
