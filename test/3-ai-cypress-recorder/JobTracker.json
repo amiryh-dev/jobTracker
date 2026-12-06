@@ -1,0 +1,499 @@
+{
+  "title": "JobTracker",
+  "steps": [
+    {
+      "type": "setViewport",
+      "width": 1440,
+      "height": 900,
+      "deviceScaleFactor": 1,
+      "isMobile": false,
+      "hasTouch": false,
+      "isLandscape": false
+    },
+    {
+      "type": "navigate",
+      "url": "http://localhost:5173/",
+      "assertedEvents": [
+        {
+          "type": "navigation",
+          "url": "http://localhost:5173/",
+          "title": "Job Tracker · Every job application in one calm dashboard"
+        }
+      ]
+    },
+    {
+      "type": "click",
+      "target": "main",
+      "selectors": [
+        [
+          "aria/Start free"
+        ],
+        [
+          "header a[href=\"/signup\"]"
+        ],
+        [
+          "pierce/header a[href=\"/signup\"]"
+        ],
+        [
+          "text/Start free"
+        ]
+      ],
+      "offsetX": 40,
+      "offsetY": 18,
+      "assertedEvents": [
+        {
+          "type": "navigation",
+          "url": "http://localhost:5173/signup",
+          "title": "Job Tracker · Every job application in one calm dashboard"
+        }
+      ]
+    },
+    {
+      "type": "click",
+      "target": "main",
+      "selectors": [
+        [
+          "aria/Full name"
+        ],
+        [
+          "input[name=\"name\"]"
+        ],
+        [
+          "pierce/input[name=\"name\"]"
+        ]
+      ],
+      "offsetX": 40,
+      "offsetY": 18
+    },
+    {
+      "type": "change",
+      "value": "Recorder Test",
+      "selectors": [
+        [
+          "aria/Full name"
+        ],
+        [
+          "input[name=\"name\"]"
+        ],
+        [
+          "pierce/input[name=\"name\"]"
+        ]
+      ],
+      "target": "main"
+    },
+    {
+      "type": "change",
+      "value": "recorder@example.test",
+      "selectors": [
+        [
+          "aria/Email"
+        ],
+        [
+          "input[name=\"email\"]"
+        ],
+        [
+          "pierce/input[name=\"email\"]"
+        ]
+      ],
+      "target": "main"
+    },
+    {
+      "type": "change",
+      "value": "Recorder-Test-2026",
+      "selectors": [
+        [
+          "aria/Password"
+        ],
+        [
+          "input[name=\"password\"]"
+        ],
+        [
+          "pierce/input[name=\"password\"]"
+        ]
+      ],
+      "target": "main"
+    },
+    {
+      "type": "change",
+      "value": "Recorder-Test-2026",
+      "selectors": [
+        [
+          "aria/Confirm password"
+        ],
+        [
+          "input[name=\"confirm\"]"
+        ],
+        [
+          "pierce/input[name=\"confirm\"]"
+        ]
+      ],
+      "target": "main"
+    },
+    {
+      "type": "click",
+      "target": "main",
+      "selectors": [
+        [
+          "aria/Create account"
+        ],
+        [
+          ".auth-card button.btn.primary"
+        ],
+        [
+          "pierce/.auth-card button.btn.primary"
+        ],
+        [
+          "text/Create account"
+        ]
+      ],
+      "offsetX": 180,
+      "offsetY": 18
+    },
+    {
+      "type": "click",
+      "target": "main",
+      "selectors": [
+        [
+          "aria/Add job"
+        ],
+        [
+          ".top-actions button.btn.primary"
+        ],
+        [
+          "pierce/.top-actions button.btn.primary"
+        ],
+        [
+          "text/Add job"
+        ]
+      ],
+      "offsetX": 40,
+      "offsetY": 18
+    },
+    {
+      "type": "change",
+      "value": "Recorder Co",
+      "selectors": [
+        [
+          "aria/Company"
+        ],
+        [
+          ".modal input[name=\"company\"]"
+        ],
+        [
+          "pierce/.modal input[name=\"company\"]"
+        ]
+      ],
+      "target": "main"
+    },
+    {
+      "type": "change",
+      "value": "QA Intern",
+      "selectors": [
+        [
+          "aria/Role"
+        ],
+        [
+          ".modal input[name=\"position\"]"
+        ],
+        [
+          "pierce/.modal input[name=\"position\"]"
+        ]
+      ],
+      "target": "main"
+    },
+    {
+      "type": "change",
+      "value": "Toronto",
+      "selectors": [
+        [
+          "aria/Location"
+        ],
+        [
+          ".modal input[name=\"location\"]"
+        ],
+        [
+          "pierce/.modal input[name=\"location\"]"
+        ]
+      ],
+      "target": "main"
+    },
+    {
+      "type": "click",
+      "target": "main",
+      "selectors": [
+        [
+          "aria/Add application"
+        ],
+        [
+          ".modal button[type=\"submit\"]"
+        ],
+        [
+          "pierce/.modal button[type=\"submit\"]"
+        ],
+        [
+          "text/Add application"
+        ]
+      ],
+      "offsetX": 40,
+      "offsetY": 18
+    },
+    {
+      "type": "click",
+      "target": "main",
+      "selectors": [
+        [
+          "aria/Board"
+        ],
+        [
+          ".nav a[href=\"/board\"]"
+        ],
+        [
+          "pierce/.nav a[href=\"/board\"]"
+        ],
+        [
+          "text/Board"
+        ]
+      ],
+      "offsetX": 40,
+      "offsetY": 18,
+      "assertedEvents": [
+        {
+          "type": "navigation",
+          "url": "http://localhost:5173/board",
+          "title": "Job Tracker · Every job application in one calm dashboard"
+        }
+      ]
+    },
+    {
+      "type": "click",
+      "target": "main",
+      "selectors": [
+        [
+          "aria/Applications"
+        ],
+        [
+          ".nav a[href=\"/applications\"]"
+        ],
+        [
+          "pierce/.nav a[href=\"/applications\"]"
+        ],
+        [
+          "text/Applications"
+        ]
+      ],
+      "offsetX": 40,
+      "offsetY": 18,
+      "assertedEvents": [
+        {
+          "type": "navigation",
+          "url": "http://localhost:5173/applications",
+          "title": "Job Tracker · Every job application in one calm dashboard"
+        }
+      ]
+    },
+    {
+      "type": "click",
+      "target": "main",
+      "selectors": [
+        [
+          "aria/Interviews"
+        ],
+        [
+          ".nav a[href=\"/interviews\"]"
+        ],
+        [
+          "pierce/.nav a[href=\"/interviews\"]"
+        ],
+        [
+          "text/Interviews"
+        ]
+      ],
+      "offsetX": 40,
+      "offsetY": 18,
+      "assertedEvents": [
+        {
+          "type": "navigation",
+          "url": "http://localhost:5173/interviews",
+          "title": "Job Tracker · Every job application in one calm dashboard"
+        }
+      ]
+    },
+    {
+      "type": "click",
+      "target": "main",
+      "selectors": [
+        [
+          "aria/Board"
+        ],
+        [
+          ".nav a[href=\"/board\"]"
+        ],
+        [
+          "pierce/.nav a[href=\"/board\"]"
+        ],
+        [
+          "text/Board"
+        ]
+      ],
+      "offsetX": 40,
+      "offsetY": 18,
+      "assertedEvents": [
+        {
+          "type": "navigation",
+          "url": "http://localhost:5173/board",
+          "title": "Job Tracker · Every job application in one calm dashboard"
+        }
+      ]
+    },
+    {
+      "type": "click",
+      "target": "main",
+      "selectors": [
+        [
+          "aria/Recorder Co"
+        ],
+        [
+          "article.jcard"
+        ],
+        [
+          "pierce/article.jcard"
+        ],
+        [
+          "text/Recorder Co"
+        ]
+      ],
+      "offsetX": 40,
+      "offsetY": 18
+    },
+    {
+      "type": "click",
+      "target": "main",
+      "selectors": [
+        [
+          "aria/Delete"
+        ],
+        [
+          ".modal button.btn.danger"
+        ],
+        [
+          "pierce/.modal button.btn.danger"
+        ],
+        [
+          "text/Delete"
+        ]
+      ],
+      "offsetX": 40,
+      "offsetY": 18
+    },
+    {
+      "type": "click",
+      "target": "main",
+      "selectors": [
+        [
+          "aria/Delete"
+        ],
+        [
+          ".modal button.danger-fill"
+        ],
+        [
+          "pierce/.modal button.danger-fill"
+        ],
+        [
+          "text/Delete"
+        ]
+      ],
+      "offsetX": 40,
+      "offsetY": 18
+    },
+    {
+      "type": "click",
+      "target": "main",
+      "selectors": [
+        [
+          "aria/My Profile"
+        ],
+        [
+          ".nav a[href=\"/profile\"]"
+        ],
+        [
+          "pierce/.nav a[href=\"/profile\"]"
+        ],
+        [
+          "text/My Profile"
+        ]
+      ],
+      "offsetX": 40,
+      "offsetY": 18,
+      "assertedEvents": [
+        {
+          "type": "navigation",
+          "url": "http://localhost:5173/profile",
+          "title": "Job Tracker · Every job application in one calm dashboard"
+        }
+      ]
+    },
+    {
+      "type": "click",
+      "target": "main",
+      "selectors": [
+        [
+          "aria/Delete my account"
+        ],
+        [
+          ".panel button.btn.danger"
+        ],
+        [
+          "pierce/.panel button.btn.danger"
+        ],
+        [
+          "text/Delete my account"
+        ]
+      ],
+      "offsetX": 40,
+      "offsetY": 18
+    },
+    {
+      "type": "change",
+      "value": "Recorder-Test-2026",
+      "selectors": [
+        [
+          "aria/Enter your password to confirm"
+        ],
+        [
+          ".panel form input[type=\"password\"]"
+        ],
+        [
+          "pierce/.panel form input[type=\"password\"]"
+        ]
+      ],
+      "target": "main"
+    },
+    {
+      "type": "click",
+      "target": "main",
+      "selectors": [
+        [
+          "aria/Delete permanently"
+        ],
+        [
+          ".panel form button.danger-fill"
+        ],
+        [
+          "pierce/.panel form button.danger-fill"
+        ],
+        [
+          "text/Delete permanently"
+        ]
+      ],
+      "offsetX": 40,
+      "offsetY": 18,
+      "assertedEvents": [
+        {
+          "type": "navigation",
+          "url": "http://localhost:5173/signin",
+          "title": "Job Tracker · Every job application in one calm dashboard"
+        }
+      ]
+    }
+  ]
+}

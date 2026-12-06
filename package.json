@@ -13,7 +13,7 @@
     "test:watch": "vitest",
     "e2e": "cypress run",
     "e2e:open": "cypress open",
-    "recorder:convert": "cypress-chrome-recorder --output=cypress/integration"
+    "recorder:convert": "chrome-recorder --output=cypress/integration"
   },
   "dependencies": {
     "@phosphor-icons/react": "^2.1.7",
