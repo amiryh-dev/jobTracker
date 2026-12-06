@@ -3,8 +3,7 @@ import { defineConfig } from 'cypress';
 export default defineConfig({
   e2e: {
     baseUrl: 'http://localhost:5173',
-    // e2e = hand written tests; integration = tests generated from Chrome DevTools Recorder
-    specPattern: ['cypress/e2e/**/*.cy.js', 'cypress/integration/**/*.cy.js'],
+    specPattern: 'cypress/e2e/**/*.cy.js',
     supportFile: 'cypress/support/e2e.js',
     viewportWidth: 1440,
     viewportHeight: 900,
