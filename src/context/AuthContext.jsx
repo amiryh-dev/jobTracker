@@ -3,6 +3,16 @@ import { api, getToken, setToken } from '../api.js';
 
 const AuthContext = createContext(null);
 
+// An invite link looks like /signup?ref=CODE. Remember the code until the visitor signs up.
+const REF_KEY = 'jobtracker.ref';
+try {
+  const ref = new URLSearchParams(window.location.search).get('ref');
+  if (ref) localStorage.setItem(REF_KEY, ref.slice(0, 16));
+} catch { /* private mode */ }
+const savedRef = () => {
+  try { return localStorage.getItem(REF_KEY) || undefined; } catch { return undefined; }
+};
+
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -28,7 +38,7 @@ export function AuthProvider({ children }) {
     handleAuth(await api('/auth/signin', { method: 'POST', body: { email, password } }));
 
   const signUp = async (name, email, password) =>
-    handleAuth(await api('/auth/signup', { method: 'POST', body: { name, email, password } }));
+    handleAuth(await api('/auth/signup', { method: 'POST', body: { name, email, password, ref: savedRef() } }));
 
   const signOut = () => {
     setToken(null);
