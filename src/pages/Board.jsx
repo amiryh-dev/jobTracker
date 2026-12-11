@@ -1,11 +1,15 @@
 import { useState } from 'react';
 import { useJobs } from '../context/JobsContext.jsx';
 import JobCard from '../components/JobCard.jsx';
-import { STATUSES } from '../lib/helpers.js';
+import { STATUSES, labelOf } from '../lib/helpers.js';
+import { hintOf, nextStatus, nextStep } from '../lib/workflow.js';
+import { useJobActions } from '../lib/useJobActions.js';
 import Icon from '../components/Icon.jsx';
 
+// The pipeline: drag a job to the stage it has reached. Each card shows what to do next.
 export default function Board() {
   const { jobs, matchesSearch, updateJob, setEditing, showToast } = useJobs();
+  const { advance } = useJobActions();
   const [over, setOver] = useState('');
   const [dragId, setDragId] = useState('');
 
@@ -31,8 +35,11 @@ export default function Board() {
             onDragLeave={() => setOver('')}
             onDrop={(e) => { e.preventDefault(); drop(s.key); }}>
             <h3><i style={{ background: s.color }} />{s.label}<span>{items.length}</span></h3>
+            <p className="col-hint">{hintOf(s.key)}</p>
             {items.length ? items.map((j) => (
               <JobCard key={j.id} job={j} onOpen={setEditing} dragging={dragId === j.id}
+                next={nextStep(j)}
+                advance={nextStatus(j.status) ? { label: labelOf(nextStatus(j.status)), run: () => advance(j) } : null}
                 dragProps={{ draggable: true, onDragStart: () => setDragId(j.id), onDragEnd: () => setDragId('') }} />
             )) : <div className="drop-hint">Drag a card here</div>}
             {s.key === 'Wishlist' && (

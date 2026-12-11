@@ -8,8 +8,9 @@ export function CompanyMark({ name, size = 'md' }) {
   );
 }
 
-// One application as a small card, used on the dashboard and the board.
-export default function JobCard({ job, onOpen, dragProps = {}, dragging = false, titleAs: Title = 'h4', interactive = true }) {
+// One application as a small card, used on the dashboard and the pipeline.
+// `next` ({ title, level }) shows what to do next. `advance` ({ label, run }) adds a move-forward button.
+export default function JobCard({ job, onOpen, dragProps = {}, dragging = false, titleAs: Title = 'h4', interactive = true, next = null, advance = null }) {
   const chip =
     job.status === 'Offer' ? { text: 'Offer received', tone: 'green' }
     : job.status === 'Interview' && job.interviewDate ? { text: fmtDate(job.interviewDate), tone: 'blue' }
@@ -34,6 +35,17 @@ export default function JobCard({ job, onOpen, dragProps = {}, dragging = false,
         {chip ? <span className={`pill ${chip.tone}`}>{chip.text}</span> : <span />}
         {isLate(job) ? <span className="late-text">Follow up</span> : <span>{side}</span>}
       </div>
+      {next && <div className={`jcard-next ${next.level}`}>{next.title}</div>}
+      {advance && (
+        <button
+          type="button"
+          className="jcard-adv"
+          onClick={(e) => { e.stopPropagation(); advance.run(); }}
+          onKeyDown={(e) => e.stopPropagation()}
+        >
+          {advance.label} →
+        </button>
+      )}
     </article>
   );
 }
