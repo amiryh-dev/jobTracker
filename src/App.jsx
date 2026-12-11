@@ -11,9 +11,7 @@ import SignUp from './pages/SignUp.jsx';
 const Landing = lazy(() => import('./pages/Landing.jsx'));
 const Layout = lazy(() => import('./components/Layout.jsx'));
 const Dashboard = lazy(() => import('./pages/Dashboard.jsx'));
-const Applications = lazy(() => import('./pages/Applications.jsx'));
-const Board = lazy(() => import('./pages/Board.jsx'));
-const Interviews = lazy(() => import('./pages/Interviews.jsx'));
+const Tracker = lazy(() => import('./pages/Tracker.jsx'));
 const Profile = lazy(() => import('./pages/Profile.jsx'));
 const AllTools = lazy(() => import('./pages/AllTools.jsx'));
 const ResumeBuilder = lazy(() => import('./pages/ResumeBuilder.jsx'));
@@ -57,9 +55,10 @@ export default function App() {
       <Route path='/terms' element={<Legal page='terms' />} />
       <Route path='/' element={<AppGate />}>
         <Route index element={<Dashboard />} />
-        <Route path='applications' element={<Applications />} />
-        <Route path='board' element={<Board />} />
-        <Route path='interviews' element={<Interviews />} />
+        <Route path='tracker' element={<Tracker />} />
+        <Route path='applications' element={<Navigate to='/tracker?tab=list' replace />} />
+        <Route path='board' element={<Navigate to='/tracker?tab=board' replace />} />
+        <Route path='interviews' element={<Navigate to='/tracker?tab=interviews' replace />} />
         <Route path='profile' element={<Profile />} />
         <Route path='tools' element={<AllTools />} />
         <Route path='resume-builder' element={<ResumeBuilder />} />
