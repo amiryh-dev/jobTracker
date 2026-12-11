@@ -1,30 +1,56 @@
-/* Sidebar additions, All Tools grid and Dashboard charts */
-.side { overflow-y: auto; }
-.step-arrow { margin-left: auto; opacity: 0.5; }
-.nav-disabled { display: flex; align-items: center; gap: 10px; padding: 8px 12px; opacity: 0.45; cursor: not-allowed; user-select: none; }
-.nav-disabled .soon { margin-left: auto; font-size: 10px; font-weight: 600; padding: 2px 6px; border-radius: 99px; background: color-mix(in srgb, currentColor 12%, transparent); }
+/* Additions that reuse the tokens, radii and motion from index.css */
 
-.tools-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 14px; margin: 16px 0 24px; }
-.tool-card { display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; padding: 22px 14px; border-radius: 14px; border: 1px solid color-mix(in srgb, currentColor 14%, transparent); color: inherit; text-decoration: none; transition: transform 0.15s, box-shadow 0.15s; }
-.tool-card:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08); }
-.tool-card small { opacity: 0.65; }
-.tool-card.disabled { opacity: 0.45; cursor: not-allowed; }
-.tool-card.disabled:hover { transform: none; box-shadow: none; }
+/* ---------- Sidebar ---------- */
+.side .nav { min-height: 0; overflow-y: auto; scrollbar-width: none; }
+.side .nav::-webkit-scrollbar { display: none; }
+.side .nav-label { padding: 12px 12px 4px; }
+.step-arrow { margin-left: auto; color: var(--muted); font-size: 14px; }
+.nav .count + .step-arrow { margin-left: 8px; }
+.nav-disabled { display: flex; align-items: center; gap: 12px; padding: 8px 12px; border-radius: 12px; font-size: 14px; line-height: 20px; font-weight: 500; color: var(--text); opacity: 0.5; cursor: not-allowed; user-select: none; }
+.nav-disabled .soon { margin-left: auto; font-size: 12px; line-height: 16px; font-weight: 500; padding: 2px 8px; border-radius: 9999px; background: var(--soft); color: var(--muted); }
 
-.charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin: 16px 0; }
-.chart h3 { margin: 0 0 4px; }
-.chart .cap { font-size: 12px; opacity: 0.65; margin: 0 0 16px; }
-.hbars { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
-.hbars li { display: grid; grid-template-columns: 110px 1fr 40px; align-items: center; gap: 10px; font-size: 13px; }
-.hb-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.hb-track { height: 10px; border-radius: 99px; background: color-mix(in srgb, currentColor 10%, transparent); overflow: hidden; }
-.hb-track i { display: block; height: 100%; border-radius: 99px; background: var(--team, #0a84ff); min-width: 2px; transition: width 0.5s; }
-.hb-val { text-align: right; }
-.cols { display: flex; gap: 6px; align-items: flex-end; }
-.col { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11px; }
-.col-bar { height: 110px; width: 100%; display: flex; align-items: flex-end; }
-.col-bar i { display: block; width: 100%; border-radius: 6px 6px 2px 2px; background: color-mix(in srgb, var(--team, #0a84ff) 45%, transparent); }
-.col.now .col-bar i { background: var(--team, #0a84ff); }
-.col > span:last-child { opacity: 0.65; white-space: nowrap; }
+/* ---------- All Tools ---------- */
+.tools-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; margin: 16px 0 32px; }
+.tool-card { display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; padding: 24px 16px; border-radius: 16px; background: var(--glass-strong); border: 1px solid var(--glass-line); box-shadow: var(--shadow); color: var(--text); text-decoration: none; transition: transform 0.5s var(--ease), box-shadow 0.3s var(--ease); }
+.tool-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+.tool-card b { font-weight: 600; }
+.tool-card small { font-size: 12px; line-height: 16px; color: var(--muted); }
+.tool-card .tile { width: 48px; height: 48px; border-radius: 9999px; font-size: 22px; background: var(--blue-soft); color: var(--blue); }
+.tool-card:nth-child(4n + 2) .tile { background: var(--green-soft); color: var(--green); }
+.tool-card:nth-child(4n + 3) .tile { background: var(--purple-soft); color: var(--purple); }
+.tool-card:nth-child(4n) .tile { background: var(--orange-soft); color: var(--orange); }
+.tool-card.disabled { opacity: 0.5; cursor: not-allowed; }
+.tool-card.disabled:hover { transform: none; box-shadow: var(--shadow); }
+
+/* ---------- Dashboard charts ---------- */
+.charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin-bottom: 16px; }
+.chart h3 { font-size: 16px; line-height: 24px; }
+.chart .cap { font-size: 12px; line-height: 16px; color: var(--muted); margin: 2px 0 16px; }
+
+.hbars { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.hbars li { display: grid; grid-template-columns: 112px 1fr 36px; gap: 12px; align-items: center; font-size: 12px; line-height: 16px; }
+.hb-label { color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hb-track { height: 8px; border-radius: 9999px; background: var(--soft); overflow: hidden; }
+.hb-track i { display: block; height: 100%; min-width: 4px; border-radius: 9999px; background: var(--blue); transform-origin: left; animation: grow 0.8s var(--ease) both; }
+@keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.hb-val { text-align: right; font-weight: 600; }
+
+.vcols { display: flex; gap: 8px; align-items: flex-end; }
+.vc { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 12px; line-height: 16px; }
+.vc b { font-weight: 600; }
+.vc-bar { height: 104px; width: 100%; display: flex; align-items: flex-end; }
+.vc-bar i { display: block; width: 100%; border-radius: 12px; background: rgba(10, 132, 255, 0.22); transform-origin: bottom; animation: rise 0.8s var(--ease) both; }
+.vc.now .vc-bar i { background: var(--blue); }
+.vc > span:last-child { color: var(--muted); font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+
 .ring-panel { display: flex; flex-direction: column; align-items: flex-start; }
-.ring { width: 130px; height: 130px; }
+.ring { width: 128px; height: 128px; }
+
+/* ---------- Small screens: keep the bottom bar to the core links ---------- */
+@media (max-width: 760px) {
+  .nav a[href='/resume-builder'], .nav a[href='/job-search'], .nav a[href='/ai-discussion'],
+  .nav a[href='/weekly-goals'], .nav a[href='/refer-a-friend'], .nav a[href='/knowledge-base'],
+  .nav-disabled, .step-arrow { display: none; }
+  .charts { grid-template-columns: 1fr; }
+  .hbars li { grid-template-columns: 96px 1fr 32px; }
+}

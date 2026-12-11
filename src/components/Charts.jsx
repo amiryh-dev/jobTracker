@@ -18,11 +18,11 @@ export function HBars({ rows, unit = '', max }) {
 export function Columns({ rows, label }) {
   const top = Math.max(1, ...rows.map((r) => r.value));
   return (
-    <div className='cols' role='img' aria-label={`${label}: ${rows.map((r) => `${r.label} ${r.value}`).join(', ')}`}>
-      {rows.map((r) => (
-        <div key={r.label} className={`col${r.highlight ? ' now' : ''}`} title={`${r.label}: ${r.value}`}>
+    <div className='vcols' role='img' aria-label={`${label}: ${rows.map((r) => `${r.label} ${r.value}`).join(', ')}`}>
+      {rows.map((r, i) => (
+        <div key={r.label} className={`vc${r.highlight ? ' now' : ''}`} title={`${r.label}: ${r.value}`}>
           <b>{r.value}</b>
-          <span className='col-bar'><i style={{ height: `${Math.max(3, (r.value / top) * 100)}%` }} /></span>
+          <span className='vc-bar'><i style={{ height: `${Math.max(4, (r.value / top) * 100)}%`, animationDelay: `${i * 60}ms` }} /></span>
           <span>{r.label}</span>
         </div>
       ))}
@@ -35,10 +35,10 @@ export function Ring({ value, max }) {
   const done = Math.min(1, max ? value / max : 0);
   return (
     <svg className='ring' viewBox='0 0 100 100' role='img' aria-label={`${value} of ${max}`}>
-      <circle cx='50' cy='50' r='40' fill='none' stroke='currentColor' strokeOpacity='0.12' strokeWidth='10' />
-      <circle cx='50' cy='50' r='40' fill='none' stroke='var(--team, #0a84ff)' strokeWidth='10' strokeLinecap='round'
+      <circle cx='50' cy='50' r='40' fill='none' stroke='var(--soft)' strokeWidth='10' />
+      <circle cx='50' cy='50' r='40' fill='none' stroke='var(--blue)' strokeWidth='10' strokeLinecap='round'
         strokeDasharray={C} strokeDashoffset={C * (1 - done)} transform='rotate(-90 50 50)' />
-      <text x='50' y='56' textAnchor='middle' fontSize='22' fontWeight='700' fill='currentColor'>{value}/{max}</text>
+      <text x='50' y='57' textAnchor='middle' fontSize='22' fontWeight='600' fill='var(--text)'>{value}/{max}</text>
     </svg>
   );
 }
