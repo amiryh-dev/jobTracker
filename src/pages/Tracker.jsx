@@ -1,26 +1,28 @@
 import { Navigate, useSearchParams } from 'react-router-dom';
 import { useJobs } from '../context/JobsContext.jsx';
+import { buildTodos } from '../lib/workflow.js';
+import FlowStrip from '../components/FlowStrip.jsx';
 import Board from './Board.jsx';
 import Applications from './Applications.jsx';
 import Interviews from './Interviews.jsx';
+import '../workflow.css';
 
+// The tab keys stay the same so older links still work. Only the names people see changed.
 const TABS = [
-  { key: 'board', label: 'Board' },
-  { key: 'list', label: 'List' },
-  { key: 'interviews', label: 'Interviews' },
+  { key: 'board', label: 'Pipeline' },
+  { key: 'list', label: 'Applications' },
+  { key: 'interviews', label: 'Next steps' },
 ];
 
-// One page for the whole application pipeline. Board, List and Interviews all
-// read the same jobs from JobsContext, so they belong together instead of on
-// three separate pages that show the same data.
+// One page for the whole job search workflow. The strip on top shows the stages and the next step.
+// Pipeline, Applications and Next steps all read the same jobs from JobsContext.
 export default function Tracker() {
   const { jobs } = useJobs();
   const [params, setParams] = useSearchParams();
   const tab = params.get('tab') || 'board';
 
   const open = jobs.filter((j) => !['Offer', 'Rejected'].includes(j.status)).length;
-  const interviewed = jobs.filter((j) => j.interviewDate).length;
-  const counts = { board: open, list: jobs.length, interviews: interviewed };
+  const counts = { board: open, list: jobs.length, interviews: buildTodos(jobs).length };
 
   if (!TABS.some((t) => t.key === tab)) return <Navigate to='/tracker?tab=board' replace />;
 
@@ -31,8 +33,12 @@ export default function Tracker() {
     setParams(next, { replace: true });
   };
 
+  // Clicking a stage in the strip shows the applications in that stage.
+  const showStage = (status) => setParams({ tab: 'list', status });
+
   return (
     <>
+      <FlowStrip onStage={showStage} />
       <div className='toolbar'>
         <div className='seg' role='tablist' aria-label='Tracker view'>
           {TABS.map((t) => (
