@@ -4,10 +4,24 @@ import { connectDB } from './db.js';
 import authRoutes from './routes/auth.js';
 import jobRoutes from './routes/jobs.js';
 import userRoutes from './routes/users.js';
+import resumeAiRoutes from './routes/resumeAI.js';
 import { chatRoutes, referralRoutes } from './routes/extras.js';
 
+if (!process.env.JWT_SECRET) console.warn('JWT_SECRET is not set. Sign in will fail until you add it.');
+
 const app = express();
+app.disable('x-powered-by');
 app.use(express.json({ limit: '100kb' }));
+
+// A few safe default security headers (no extra package needed)
+app.use((req, res, next) => {
+  res.set({
+    'X-Content-Type-Options': 'nosniff',
+    'X-Frame-Options': 'DENY',
+    'Referrer-Policy': 'strict-origin-when-cross-origin',
+  });
+  next();
+});
 
 app.get('/api/health', (req, res) => res.json({ ok: true }));
 
@@ -27,6 +41,7 @@ app.use('/api/jobs', jobRoutes);
 app.use('/api/users', userRoutes);
 app.use('/api/referrals', referralRoutes);
 app.use('/api/chat', chatRoutes);
+app.use('/api/resume-ai', resumeAiRoutes);
 
 app.use('/api', (req, res) => res.status(404).json({ message: 'Route not found.' }));
 
