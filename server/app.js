@@ -3,6 +3,7 @@ import mongoose from 'mongoose';
 import { connectDB } from './db.js';
 import authRoutes from './routes/auth.js';
 import jobRoutes from './routes/jobs.js';
+import jobLinkRoutes from './routes/jobLink.js';
 import userRoutes from './routes/users.js';
 import resumeAiRoutes from './routes/resumeAI.js';
 import { chatRoutes, referralRoutes } from './routes/extras.js';
@@ -38,6 +39,7 @@ app.use('/api', async (req, res, next) => {
 
 app.use('/api/auth', authRoutes);
 app.use('/api/jobs', jobRoutes);
+app.use('/api/job-link', jobLinkRoutes);
 app.use('/api/users', userRoutes);
 app.use('/api/referrals', referralRoutes);
 app.use('/api/chat', chatRoutes);
