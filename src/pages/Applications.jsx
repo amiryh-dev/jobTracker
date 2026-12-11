@@ -1,8 +1,9 @@
 import { useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { useJobs } from '../context/JobsContext.jsx';
-import JobsTable from '../components/JobsTable.jsx';
+import ApplicationRow from '../components/ApplicationFlow.jsx';
 import { STATUSES } from '../lib/helpers.js';
+import { useJobActions } from '../lib/useJobActions.js';
 
 const FIELDS = ['company', 'position', 'status', 'appliedDate', 'location', 'salary', 'interviewDate',
   'interviewType', 'followUpDate', 'jobLink', 'contact', 'notes'];
@@ -18,8 +19,10 @@ function exportCSV(jobs) {
   URL.revokeObjectURL(url);
 }
 
+// Every application as a workflow: where it is now and what comes next.
 export default function Applications() {
-  const { jobs, matchesSearch, showToast } = useJobs();
+  const { jobs, matchesSearch, showToast, setEditing } = useJobs();
+  const { advance } = useJobActions();
   const [params, setParams] = useSearchParams();
   const [sort, setSort] = useState('date-desc');
   const status = params.get('status') || '';
@@ -63,8 +66,13 @@ export default function Applications() {
           Export CSV
         </button>
       </div>
-      <div className="panel" style={{ padding: '18px 8px 8px' }}>
-        <JobsTable rows={rows} />
+      <div className="panel flow-list">
+        <p className="muted" style={{ margin: '0 0 8px' }}>Each application shows its stage and the next step. Click one to edit it.</p>
+        {rows.length ? rows.map((j) => (
+          <ApplicationRow key={j.id} job={j} onOpen={setEditing} onAdvance={advance} />
+        )) : (
+          <div className="empty" style={{ padding: '28px 14px' }}>No applications match. Try another filter, or add one with Add job.</div>
+        )}
       </div>
     </>
   );
