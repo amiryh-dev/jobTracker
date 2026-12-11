@@ -24,7 +24,13 @@ export default function Applications() {
   const [sort, setSort] = useState('date-desc');
   const status = params.get('status') || '';
 
-  const setStatus = (s) => setParams(s ? { status: s } : {});
+  // Keep the active tracker tab (and any other params) when filtering by status.
+  const setStatus = (s) => {
+    const next = new URLSearchParams(params);
+    if (s) next.set('status', s);
+    else next.delete('status');
+    setParams(next);
+  };
 
   const rows = jobs
     .filter((j) => (!status || j.status === status) && matchesSearch(j))

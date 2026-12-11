@@ -10,7 +10,7 @@ import JobForm from './JobForm.jsx';
 import Icon from './Icon.jsx';
 import '../extra.css';
 
-const SEARCH_PAGES = ['/', '/applications', '/board', '/interviews'];
+const SEARCH_PAGES = ['/', '/tracker'];
 
 export const useTheme = () => {
   const [dark, setDark] = useState(() => {
@@ -57,9 +57,10 @@ export default function Layout() {
   const PAGES = {
     '/': { title: 'Dashboard', sub: `${greeting()}, ${firstName}. ${summary}` },
     '/resume-builder': { title: 'Resume Builder', sub: 'Build a resume and save it as a PDF' },
-    '/applications': { title: 'Applications', sub: `${plural(jobs.length, 'application')} saved` },
-    '/board': { title: 'Board', sub: 'Drag a card to change its status' },
-    '/interviews': { title: 'Interviews', sub: 'Every interview date you have added' },
+    '/tracker': { title: 'Tracker', sub: 'Your board, applications and interviews in one place' },
+    '/applications': { title: 'Tracker', sub: 'Your board, applications and interviews in one place' },
+    '/board': { title: 'Tracker', sub: 'Your board, applications and interviews in one place' },
+    '/interviews': { title: 'Tracker', sub: 'Your board, applications and interviews in one place' },
     '/job-search': { title: 'Job Search', sub: 'Find roles and save them to your board' },
     '/ai-discussion': { title: 'AI Discussion', sub: 'Talk through your search with an AI coach' },
     '/tools': { title: 'All Tools', sub: 'Everything in Job Tracker in one place' },
@@ -72,7 +73,7 @@ export default function Layout() {
 
   const onSearch = (e) => {
     setSearch(e.target.value);
-    if (location.pathname === '/') navigate('/applications');
+    if (location.pathname === '/') navigate('/tracker');
   };
 
   return (
@@ -84,9 +85,7 @@ export default function Layout() {
           <Item to='/' end icon='squares-four' tone='blue' label='Dashboard' />
           <Item to='/resume-builder' icon='file-text' tone='green' label='Resume Builder' />
           <div className='nav-label'>Application Process</div>
-          <Item to='/board' icon='kanban' tone='purple' label='Board' count={open} arrow />
-          <Item to='/applications' icon='list-bullets' tone='green' label='Applications' count={jobs.length} arrow />
-          <Item to='/interviews' icon='calendar-blank' tone='orange' label='Interviews' count={upcoming.length} arrow />
+          <Item to='/tracker' icon='kanban' tone='purple' label='Tracker' count={open} arrow />
           <Item to='/job-search' icon='magnifying-glass' tone='blue' label='Job Search' />
           <Item to='/ai-discussion' icon='sparkle' tone='purple' label='AI Discussion' />
           <span className='nav-disabled' aria-disabled='true' title='Coming soon'>
