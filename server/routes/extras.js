@@ -3,7 +3,8 @@ import crypto from 'crypto';
 import User from '../models/User.js';
 import { requireAuth } from '../middleware/auth.js';
 
-// GET /api/referrals: the signed-in user's invite code and how many friends joined with it
+// GET /api/referrals: the signed-in user's invite code, how many friends joined with it,
+// and when each one joined (first name only) for the charts.
 export const referralRoutes = Router();
 referralRoutes.use(requireAuth);
 referralRoutes.get('/', async (req, res, next) => {
@@ -15,7 +16,9 @@ referralRoutes.get('/', async (req, res, next) => {
       await user.save();
     }
     const count = await User.countDocuments({ referredBy: user._id });
-    res.json({ code: user.referralCode, count });
+    const friends = await User.find({ referredBy: user._id }).sort({ createdAt: 1 }).select('name createdAt').lean();
+    const joined = friends.map((f) => ({ name: String(f.name || '').split(' ')[0], at: f.createdAt }));
+    res.json({ code: user.referralCode, count, joined });
   } catch (err) {
     next(err);
   }
