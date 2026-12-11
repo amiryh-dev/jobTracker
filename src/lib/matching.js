@@ -1,9 +1,14 @@
 // Keyword matching between a resume and saved jobs, plus job-link parsing.
+import { normalizeResume, skillsFlat, splitItems, withDerived } from './resumeModel.js';
 
 const STOP = new Set(
   ('a an the and or but if then so to of in on for with at by from as is are was were be been being this that these those ' +
     'you your we our they their he she it i me my will would can could should have has had do does did not no yes role job ' +
-    'work team new all any more most other into out up down over under about across per via etc using use used position company')
+    'work team new all any more most other into out up down over under about across per via etc using use used position company ' +
+    'experience skills skill ability strong knowledge requirements responsibilities years year including working related preferred ' +
+    'required qualifications understanding opportunity join looking build help well within also such must who what which when where ' +
+    'while than through how why able plus great good make part full time part-time apply benefits equal employer candidates candidate ' +
+    'based provide ensure support develop development')
     .split(' ')
 );
 
@@ -33,7 +38,7 @@ export function resumeSearchText(resume) {
     .map((e) => [e.role, e.company, e.bullets].filter(Boolean).join(' '))
     .join(' ');
   const edu = (resume.education || []).map((e) => [e.degree, e.school].join(' ')).join(' ');
-  return [resume.summary, resume.skills, exp, edu].filter(Boolean).join(' ');
+  return [resume.summary, resume.highlights, resume.skills, exp, edu].filter(Boolean).join(' ');
 }
 
 // How much of a job's key terms appear in the resume (0-100), or null if the job has no terms.
@@ -51,17 +56,33 @@ export function savedJobKeywords(jobs, limit = 12) {
   return extractKeywords(jobs.map(jobSearchText).join(' '), limit);
 }
 
-// Saved-job keywords the resume does not mention yet - good skills to add.
+// Job keywords the resume does not mention yet. Company and place names are left out because they are not skills.
 export function skillGaps(resume, jobs) {
   if (!resume) return [];
   const resumeWords = new Set(extractKeywords(resumeSearchText(resume), 400));
-  return savedJobKeywords(jobs, 30).filter((k) => !resumeWords.has(k)).slice(0, 12);
+  const names = new Set(extractKeywords(jobs.map((j) => [j.company, j.location].filter(Boolean).join(' ')).join(' '), 200));
+  return savedJobKeywords(jobs, 40).filter((k) => !resumeWords.has(k) && !names.has(k)).slice(0, 12);
+}
+
+// Put one skill into the resume's skill groups (a blank group first, else "Additional Skills"). Returns a new resume.
+export function addSkillToResume(resume, skill) {
+  const r = normalizeResume(resume, resume?.name, resume?.email);
+  const s = String(skill || '').trim();
+  const has = splitItems(skillsFlat(r.skillGroups)).some((x) => x.toLowerCase() === s.toLowerCase());
+  if (!s || has) return withDerived(r);
+  const groups = r.skillGroups.map((g) => ({ ...g }));
+  const extra = groups.findIndex((g) => g.label === 'Additional Skills');
+  const blank = groups.findIndex((g) => !g.items.trim());
+  if (extra >= 0) groups[extra].items = `${groups[extra].items}, ${s}`;
+  else if (blank >= 0) groups[blank] = { label: groups[blank].label || 'Skills', items: s };
+  else groups.push({ label: 'Additional Skills', items: s });
+  return withDerived({ ...r, skillGroups: groups });
 }
 
 const titleize = (s) =>
   (s || '').replace(/[-_]+/g, ' ').replace(/\s+/g, ' ').trim().replace(/\b\w/g, (c) => c.toUpperCase());
 
-// Pull company / role / location out of a pasted posting URL. Best effort, no scraping.
+// Guess company / role / location from the link text alone. Used when the page itself cannot be read.
 export function parseJobLink(link) {
   try {
     const u = new URL(link);
