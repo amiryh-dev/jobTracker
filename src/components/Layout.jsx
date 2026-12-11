@@ -3,13 +3,13 @@ import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-do
 import { useAuth } from '../context/AuthContext.jsx';
 import { useJobs } from '../context/JobsContext.jsx';
 import { daysFrom, greeting, weekStart } from '../lib/helpers.js';
+import { useWeeklyGoal } from '../lib/goal.js';
 import Backdrop from './Backdrop.jsx';
 import { Brand } from './Logo.jsx';
 import JobForm from './JobForm.jsx';
 import Icon from './Icon.jsx';
 import '../extra.css';
 
-const WEEKLY_GOAL = 6;
 const SEARCH_PAGES = ['/', '/applications', '/board', '/interviews'];
 
 export const useTheme = () => {
@@ -40,6 +40,7 @@ export default function Layout() {
   const location = useLocation();
   const navigate = useNavigate();
   const [dark, setDark] = useTheme();
+  const [weeklyGoal] = useWeeklyGoal();
 
   const firstName = user.name.split(' ')[0];
   const upcoming = jobs.filter((j) => j.interviewDate && daysFrom(j.interviewDate) >= 0);
@@ -55,12 +56,12 @@ export default function Layout() {
 
   const PAGES = {
     '/': { title: 'Dashboard', sub: `${greeting()}, ${firstName}. ${summary}` },
-    '/resume-builder': { title: 'Resume Builder', sub: 'Build a resume for each role' },
+    '/resume-builder': { title: 'Resume Builder', sub: 'Build a resume and save it as a PDF' },
     '/applications': { title: 'Applications', sub: `${plural(jobs.length, 'application')} saved` },
     '/board': { title: 'Board', sub: 'Drag a card to change its status' },
     '/interviews': { title: 'Interviews', sub: 'Every interview date you have added' },
     '/job-search': { title: 'Job Search', sub: 'Find roles and save them to your board' },
-    '/ai-discussion': { title: 'AI Discussion', sub: 'Talk through your search with an assistant' },
+    '/ai-discussion': { title: 'AI Discussion', sub: 'Talk through your search with an AI coach' },
     '/tools': { title: 'All Tools', sub: 'Everything in Job Tracker in one place' },
     '/weekly-goals': { title: 'Weekly Goals', sub: 'Set and track your weekly targets' },
     '/refer-a-friend': { title: 'Refer a Friend', sub: 'Invite friends to sign up' },
@@ -109,11 +110,11 @@ export default function Layout() {
         </nav>
         <div className='spacer' />
         <div className='goal'>
-          <b>Weekly goal</b>
-          <div className='bar' role='progressbar' aria-valuemin={0} aria-valuemax={WEEKLY_GOAL} aria-valuenow={sentThisWeek}>
-            <i style={{ transform: `scaleX(${Math.min(1, sentThisWeek / WEEKLY_GOAL)})` }} />
+          <b><Link to='/weekly-goals' style={{ textDecoration: 'none' }}>Weekly goal</Link></b>
+          <div className='bar' role='progressbar' aria-valuemin={0} aria-valuemax={weeklyGoal} aria-valuenow={sentThisWeek}>
+            <i style={{ transform: `scaleX(${Math.min(1, sentThisWeek / weeklyGoal)})` }} />
           </div>
-          <p>{Math.min(sentThisWeek, WEEKLY_GOAL)} of {WEEKLY_GOAL} applications sent this week</p>
+          <p>{Math.min(sentThisWeek, weeklyGoal)} of {weeklyGoal} applications sent this week</p>
         </div>
       </aside>
 
