@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useAuth } from '../context/AuthContext.jsx';
 import { parseResumeText } from '../lib/resumeParse.js';
+import { fileToText } from '../lib/resumeFile.js';
 import Icon from '../components/Icon.jsx';
 
 const KEY = 'jobtracker.resume';
@@ -46,22 +47,29 @@ export default function ResumeBuilder() {
       setR((s) => ({ ...s, ...parsed }));
       setMsg('Imported. Check the fields below and adjust anything that looks off.');
     } catch {
-      setMsg('Could not read that file. Try a .txt / .md / .json file, or paste the text below.');
+      setMsg('Could not read that file. Try a .pdf, .docx, .txt, .md or .json file, or paste the text below.');
     }
   };
 
-  const onFile = (e) => {
+  const onFile = async (e) => {
     const file = e.target.files && e.target.files[0];
+    e.target.value = '';
     if (!file) return;
-    const reader = new FileReader();
-    reader.onload = () => {
-      const text = String(reader.result || '');
+    setMsg('Reading ' + file.name + '…');
+    try {
+      const text = await fileToText(file);
+      if (!text || !text.trim()) throw new Error('empty');
       setRaw(text);
       importText(text, file.name);
-    };
-    reader.onerror = () => setMsg('Could not open that file. Paste the text below instead.');
-    reader.readAsText(file);
-    e.target.value = '';
+    } catch (err) {
+      if (err && err.message === 'legacy-doc') {
+        setMsg('.doc (old Word) is not supported. Save it as .docx or PDF, or paste the text below.');
+      } else if (err && err.message === 'no text layer') {
+        setMsg('That PDF looks scanned (no selectable text). Paste the text below instead.');
+      } else {
+        setMsg('Could not read that file. Try a .pdf, .docx, .txt, .md or .json file, or paste the text below.');
+      }
+    }
   };
 
   const contact = [r.email, r.phone, r.location, r.links].filter(Boolean).join('  |  ');
@@ -77,13 +85,13 @@ export default function ResumeBuilder() {
 
         <div className='rf-import'>
           <h4>Import an existing resume</h4>
-          <p className='muted'>Upload a text-based file or paste your resume, and the fields below fill in automatically.</p>
+          <p className='muted'>Upload a PDF, Word (.docx), or text file, or paste your resume, and the fields below fill in automatically.</p>
           <div className='rf-import-row'>
-            <input ref={fileRef} type='file' accept='.txt,.md,.markdown,.rtf,.json' onChange={onFile} style={{ display: 'none' }} />
+            <input ref={fileRef} type='file' accept='.pdf,.docx,.doc,.txt,.md,.markdown,.rtf,.json' onChange={onFile} style={{ display: 'none' }} />
             <button type='button' className='btn' onClick={() => fileRef.current && fileRef.current.click()}>
               <Icon name='file-text' />Choose file
             </button>
-            <span className='muted'>.txt, .md, .rtf, .json</span>
+            <span className='muted'>.pdf, .docx, .txt, .md, .json</span>
           </div>
           <label>Or paste resume text
             <textarea name='raw' rows='4' value={raw} onChange={(e) => setRaw(e.target.value)} placeholder='Paste your resume here, then press Import.' />
