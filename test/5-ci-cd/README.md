@@ -5,11 +5,20 @@
 
 Flow: new branch → pull request into `main` (CI runs) → merge → pull request `main` → `production` → merge → Vercel deploys.
 
-## Steps
+## Result ✅
 
-1. Open the live site (https://job-tracker-wheat-eight.vercel.app) and take **screenshot 1 (before)**.
-2. The new branch `release/part2` is already pushed. On GitHub, open a pull request from `release/part2` into `main`. Wait for the **CI** check to turn green and take **screenshot 2** of the pull request with the green check.
-3. Merge the pull request into `main`.
-4. Open a second pull request from `main` into `production`, wait for CI, and merge it.
-5. Wait for Vercel to finish deploying (Vercel dashboard → Deployments shows "Ready"), refresh the live URL, and take **screenshot 3 (after)** showing the new design.
-6. Save the three screenshots in this folder as `1-before.png`, `2-pull-request.png`, `3-after.png`.
+| Step | What happened | Evidence |
+|---|---|---|
+| Before | Live site (https://job-tracker-wheat-eight.vercel.app) showing the previous version | [`1-before.png`](1-before.png) |
+| New branch | `release/part2` pushed; pull request [#4](https://github.com/amiryh-dev/jobTracker/pull/4) into `main` | [`2-pull-request.png`](2-pull-request.png) |
+| CI | GitHub Actions `test-and-build` and Vercel checks passed on the pull request | [`2b-ci-checks.png`](2b-ci-checks.png) |
+| Merge to main | Pull request #4 merged into `main` by Kush | [#4](https://github.com/amiryh-dev/jobTracker/pull/4) |
+| Deploy | Pull request [#5](https://github.com/amiryh-dev/jobTracker/pull/5) `main` → `production` merged by Kush; CI passed; Vercel deployed automatically | [`2c-production-pr.png`](2c-production-pr.png) |
+| After | Live site showing the new landing page and design | [`3-after.png`](3-after.png) |
+
+## How to repeat it
+
+1. Take a screenshot of the live site.
+2. Create a branch, commit a change and push it. Open a pull request into `main` and wait for the green CI check.
+3. Merge it, then open a pull request from `main` into `production` and merge it.
+4. When Vercel → Deployments shows **Ready**, refresh the live site and take the after screenshot.
