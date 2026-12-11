@@ -4,6 +4,7 @@ import { useJobs } from '../context/JobsContext.jsx';
 import JobCard from '../components/JobCard.jsx';
 import JobsTable from '../components/JobsTable.jsx';
 import { Columns, HBars, Ring } from '../components/Charts.jsx';
+import { matchPercent } from '../lib/matching.js';
 import { STATUSES, daysFrom, fmtDate, needsFollowUp, toISO, weekStart } from '../lib/helpers.js';
 import { useWeeklyGoal } from '../lib/goal.js';
 import Icon from '../components/Icon.jsx';
@@ -11,6 +12,10 @@ import Icon from '../components/Icon.jsx';
 const BOARD_COLUMNS = STATUSES.filter((s) => s.key !== 'Rejected');
 const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 const pct = (a, b) => (b ? Math.round((a / b) * 100) : 0);
+
+const loadResume = () => {
+  try { return JSON.parse(localStorage.getItem('jobtracker.resume')); } catch { return null; }
+};
 
 function Stat({ label, value, icon, tone, tint = '', note, noteTone = '' }) {
   return (
@@ -50,10 +55,17 @@ function salaryBins(jobs) {
   return { rows, median, count: vals.length };
 }
 
+const matchTone = (m) => (m >= 60 ? 'green' : m >= 30 ? 'blue' : 'orange');
+
 export default function Dashboard() {
   const { jobs, setEditing } = useJobs();
   const [view, setView] = useState('board');
   const [weeklyGoal] = useWeeklyGoal();
+
+  const resume = loadResume();
+  const matches = resume
+    ? jobs.map((j) => ({ job: j, m: matchPercent(resume, j) })).filter((x) => x.m !== null).sort((a, b) => b.m - a.m).slice(0, 3)
+    : [];
 
   if (!jobs.length) {
     return (
@@ -208,10 +220,29 @@ export default function Dashboard() {
         </section>
 
         <div className='dash-side'>
+          {matches.length > 0 && (
+            <section className='panel'>
+              <div className='panel-head' style={{ marginBottom: 12 }}>
+                <h3>Best matches</h3>
+                <Link className='link' to='/job-search'>Search more</Link>
+              </div>
+              <p className='cap' style={{ marginTop: -8 }}>Saved jobs closest to your resume</p>
+              {matches.map(({ job, m }) => (
+                <div key={job.id} className='up' tabIndex={0} onClick={() => setEditing(job)} onKeyDown={(e) => e.key === 'Enter' && setEditing(job)}>
+                  <div className='who'>
+                    <b>{job.company}</b>
+                    <span>{job.position}</span>
+                  </div>
+                  <span className={`pill ${matchTone(m)}`}>{m}%</span>
+                </div>
+              ))}
+            </section>
+          )}
+
           <section className='panel'>
             <div className='panel-head' style={{ marginBottom: 12 }}>
               <h3>Upcoming</h3>
-              <Link className='link' to='/interviews'>See all</Link>
+              <Link className='link' to='/tracker?tab=interviews'>See all</Link>
             </div>
             {upcoming.length ? upcoming.slice(0, 3).map((j) => {
               const d = new Date(`${j.interviewDate}T00:00`);
