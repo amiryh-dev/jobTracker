@@ -5,10 +5,10 @@ import JobCard from '../components/JobCard.jsx';
 import JobsTable from '../components/JobsTable.jsx';
 import { Columns, HBars, Ring } from '../components/Charts.jsx';
 import { STATUSES, daysFrom, fmtDate, needsFollowUp, toISO, weekStart } from '../lib/helpers.js';
+import { useWeeklyGoal } from '../lib/goal.js';
 import Icon from '../components/Icon.jsx';
 
 const BOARD_COLUMNS = STATUSES.filter((s) => s.key !== 'Rejected');
-const WEEKLY_GOAL = 6;
 const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 const pct = (a, b) => (b ? Math.round((a / b) * 100) : 0);
 
@@ -53,6 +53,7 @@ function salaryBins(jobs) {
 export default function Dashboard() {
   const { jobs, setEditing } = useJobs();
   const [view, setView] = useState('board');
+  const [weeklyGoal] = useWeeklyGoal();
 
   if (!jobs.length) {
     return (
@@ -128,14 +129,14 @@ export default function Dashboard() {
 
         <section className='panel chart'>
           <h3>Applications per week</h3>
-          <p className='cap'>Last 8 weeks, goal is {WEEKLY_GOAL} a week</p>
+          <p className='cap'>Last 8 weeks, goal is {weeklyGoal} a week</p>
           <Columns rows={weekRows} label='Applications per week' />
         </section>
 
         <section className='panel chart ring-panel'>
           <h3>Weekly goal</h3>
-          <p className='cap'>{sentThisWeek >= WEEKLY_GOAL ? 'Goal reached this week' : `${WEEKLY_GOAL - sentThisWeek} more to hit your goal`}</p>
-          <Ring value={Math.min(sentThisWeek, WEEKLY_GOAL)} max={WEEKLY_GOAL} />
+          <p className='cap'>{sentThisWeek >= weeklyGoal ? 'Goal reached this week' : `${weeklyGoal - sentThisWeek} more to hit your goal`}</p>
+          <Ring value={Math.min(sentThisWeek, weeklyGoal)} max={weeklyGoal} />
         </section>
 
         <section className='panel chart'>

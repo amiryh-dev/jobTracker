@@ -13,6 +13,9 @@ const userSchema = new mongoose.Schema(
       match: [/^\S+@\S+\.\S+$/, 'Enter a valid email address'],
     },
     password: { type: String, required: true, minlength: 8, select: false },
+    // Personal invite code, and the user who invited this one (if any)
+    referralCode: { type: String, unique: true, sparse: true },
+    referredBy: { type: mongoose.Schema.Types.ObjectId, ref: 'User', default: null },
   },
   { timestamps: true }
 );

@@ -16,7 +16,12 @@ const Board = lazy(() => import('./pages/Board.jsx'));
 const Interviews = lazy(() => import('./pages/Interviews.jsx'));
 const Profile = lazy(() => import('./pages/Profile.jsx'));
 const AllTools = lazy(() => import('./pages/AllTools.jsx'));
-const ComingSoon = lazy(() => import('./pages/ComingSoon.jsx'));
+const ResumeBuilder = lazy(() => import('./pages/ResumeBuilder.jsx'));
+const JobSearch = lazy(() => import('./pages/JobSearch.jsx'));
+const AIDiscussion = lazy(() => import('./pages/AIDiscussion.jsx'));
+const WeeklyGoals = lazy(() => import('./pages/WeeklyGoals.jsx'));
+const ReferFriend = lazy(() => import('./pages/ReferFriend.jsx'));
+const KnowledgeBase = lazy(() => import('./pages/KnowledgeBase.jsx'));
 const Legal = lazy(() => import('./pages/Legal.jsx'));
 const NotFound = lazy(() => import('./pages/Legal.jsx').then((m) => ({ default: m.NotFound })));
 
@@ -57,12 +62,12 @@ export default function App() {
         <Route path='interviews' element={<Interviews />} />
         <Route path='profile' element={<Profile />} />
         <Route path='tools' element={<AllTools />} />
-        <Route path='resume-builder' element={<ComingSoon />} />
-        <Route path='job-search' element={<ComingSoon />} />
-        <Route path='ai-discussion' element={<ComingSoon />} />
-        <Route path='weekly-goals' element={<ComingSoon />} />
-        <Route path='refer-a-friend' element={<ComingSoon />} />
-        <Route path='knowledge-base' element={<ComingSoon />} />
+        <Route path='resume-builder' element={<ResumeBuilder />} />
+        <Route path='job-search' element={<JobSearch />} />
+        <Route path='ai-discussion' element={<AIDiscussion />} />
+        <Route path='weekly-goals' element={<WeeklyGoals />} />
+        <Route path='refer-a-friend' element={<ReferFriend />} />
+        <Route path='knowledge-base' element={<KnowledgeBase />} />
       </Route>
       <Route path='*' element={<NotFound />} />
     </Routes>
