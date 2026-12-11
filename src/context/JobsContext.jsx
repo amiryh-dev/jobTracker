@@ -1,5 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
 import { api } from '../api.js';
+import { ensureAutoGoal } from '../lib/goal.js';
 import { useAuth } from './AuthContext.jsx';
 
 const JobsContext = createContext(null);
@@ -37,6 +38,11 @@ export function JobsProvider({ children }) {
       })
       .finally(() => setLoading(false));
   }, [signOut]);
+
+  // Roll a fresh weekly goal once the applications are known (auto-created each week).
+  useEffect(() => {
+    if (!loading && jobs.length) ensureAutoGoal(jobs);
+  }, [jobs, loading]);
 
   const addJob = async (data) => {
     const job = await api('/jobs', { method: 'POST', body: data }).catch(handleError);

@@ -1,5 +1,6 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useAuth } from '../context/AuthContext.jsx';
+import { parseResumeText } from '../lib/resumeParse.js';
 import Icon from '../components/Icon.jsx';
 
 const KEY = 'jobtracker.resume';
@@ -20,6 +21,9 @@ const load = (name, email) => {
 export default function ResumeBuilder() {
   const { user } = useAuth();
   const [r, setR] = useState(() => load(user.name, user.email));
+  const [raw, setRaw] = useState('');
+  const [msg, setMsg] = useState('');
+  const fileRef = useRef(null);
 
   useEffect(() => {
     try { localStorage.setItem(KEY, JSON.stringify(r)); } catch { /* private mode */ }
@@ -29,6 +33,36 @@ export default function ResumeBuilder() {
   const setItem = (list, i, e) => setR((s) => ({ ...s, [list]: s[list].map((it, n) => (n === i ? { ...it, [e.target.name]: e.target.value } : it)) }));
   const add = (list, empty) => setR((s) => ({ ...s, [list]: [...s[list], empty] }));
   const remove = (list, i) => setR((s) => ({ ...s, [list]: s[list].filter((_, n) => n !== i) }));
+
+  const importText = (text, filename = '') => {
+    try {
+      let parsed;
+      if (/\.json$/i.test(filename)) {
+        parsed = JSON.parse(text);
+      } else {
+        parsed = parseResumeText(text, { name: r.name, email: r.email });
+      }
+      if (!parsed || typeof parsed !== 'object') throw new Error('empty');
+      setR((s) => ({ ...s, ...parsed }));
+      setMsg('Imported. Check the fields below and adjust anything that looks off.');
+    } catch {
+      setMsg('Could not read that file. Try a .txt / .md / .json file, or paste the text below.');
+    }
+  };
+
+  const onFile = (e) => {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      const text = String(reader.result || '');
+      setRaw(text);
+      importText(text, file.name);
+    };
+    reader.onerror = () => setMsg('Could not open that file. Paste the text below instead.');
+    reader.readAsText(file);
+    e.target.value = '';
+  };
 
   const contact = [r.email, r.phone, r.location, r.links].filter(Boolean).join('  |  ');
   const skills = r.skills.split(',').map((s) => s.trim()).filter(Boolean);
@@ -40,6 +74,26 @@ export default function ResumeBuilder() {
           <h3>Your details</h3>
           <button className='btn primary' onClick={() => window.print()}><Icon name='file-text' />Print or save PDF</button>
         </div>
+
+        <div className='rf-import'>
+          <h4>Import an existing resume</h4>
+          <p className='muted'>Upload a text-based file or paste your resume, and the fields below fill in automatically.</p>
+          <div className='rf-import-row'>
+            <input ref={fileRef} type='file' accept='.txt,.md,.markdown,.rtf,.json' onChange={onFile} style={{ display: 'none' }} />
+            <button type='button' className='btn' onClick={() => fileRef.current && fileRef.current.click()}>
+              <Icon name='file-text' />Choose file
+            </button>
+            <span className='muted'>.txt, .md, .rtf, .json</span>
+          </div>
+          <label>Or paste resume text
+            <textarea name='raw' rows='4' value={raw} onChange={(e) => setRaw(e.target.value)} placeholder='Paste your resume here, then press Import.' />
+          </label>
+          <button type='button' className='btn' disabled={!raw.trim()} onClick={() => importText(raw)}>
+            <Icon name='plus' />Import pasted text
+          </button>
+          {msg && <div className='rf-import-msg' role='status'>{msg}</div>}
+        </div>
+
         <label>Full name<input name='name' value={r.name} onChange={set} /></label>
         <div className='form-grid'>
           <label>Email<input name='email' value={r.email} onChange={set} /></label>
