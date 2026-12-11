@@ -1,0 +1,21 @@
+.js-top { display: flex; justify-content: flex-end; margin-bottom: 12px; }
+.js-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: start; margin-top: 16px; }
+.js-split .panel { margin-top: 0; }
+.js-wide { grid-column: 1 / -1; }
+.js-form textarea { width: 100%; resize: vertical; }
+.match-body { display: flex; align-items: center; gap: 20px; margin: 16px 0; }
+.match-ring { position: relative; width: 132px; height: 132px; flex: none; }
+.match-ring svg { width: 100%; height: 100%; }
+.match-ring circle { fill: none; stroke-width: 10; }
+.match-ring .bg { stroke: rgba(128, 128, 128, 0.2); }
+.match-ring .fg { stroke-linecap: round; transition: stroke-dashoffset 0.8s ease; }
+.match-ring .fg.green { stroke: var(--green, #1f9d55); }
+.match-ring .fg.blue { stroke: var(--blue, #0a6cff); }
+.match-ring .fg.orange { stroke: var(--orange, #e8870e); }
+.match-ring b { position: absolute; inset: 0; display: grid; place-items: center; font-size: 28px; font-weight: 600; }
+.match-text b { font-size: 16px; }
+.match-text p { margin: 4px 0 0; }
+.match-block { margin-top: 14px; }
+.match-block h4 { margin: 0 0 4px; }
+@media (max-width: 1000px) { .js-split { grid-template-columns: 1fr; } }
+@media (max-width: 760px) { .match-body { flex-direction: column; align-items: flex-start; } }
