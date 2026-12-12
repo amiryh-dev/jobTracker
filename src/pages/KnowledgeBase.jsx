@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Ring } from '../components/Charts.jsx';
 
 const ARTICLES = [
   { cat: 'Resume', title: 'Lead with results, not duties', body: ['Start each bullet with an action verb and end with the outcome.', 'Add a number where you can: time saved, users served, revenue, tickets closed.', 'Keep it to one page until you have about ten years of experience.'] },
@@ -13,31 +14,58 @@ const ARTICLES = [
   { cat: 'Networking', title: 'Reaching out for a referral', body: ['Message people who work at the company with a specific, easy question.', 'Make it simple to say yes: include the job link and two lines about your fit.', 'Thank them whether or not it leads anywhere.'] },
 ];
 
-const CATS = ['All', ...new Set(ARTICLES.map((a) => a.cat))];
+// Laid out like a book: chapters by topic, pages in order, a contents page on the left.
+const CHAPTERS = [...new Set(ARTICLES.map((a) => a.cat))];
+const PAGES = CHAPTERS.flatMap((c) => ARTICLES.filter((a) => a.cat === c));
+const KEY = 'jobtracker.guidesRead';
+
+const loadRead = () => {
+  try { return new Set(JSON.parse(localStorage.getItem(KEY) || '[]')); } catch { return new Set(); }
+};
 
 export default function KnowledgeBase() {
-  const [cat, setCat] = useState('All');
-  const [q, setQ] = useState('');
-  const term = q.trim().toLowerCase();
-  const shown = ARTICLES.filter((a) => (cat === 'All' || a.cat === cat) && (!term || `${a.title} ${a.body.join(' ')}`.toLowerCase().includes(term)));
+  const [page, setPage] = useState(0);
+  const [read, setRead] = useState(loadRead);
+  const a = PAGES[page];
+  const readCount = PAGES.filter((p) => read.has(p.title)).length;
+
+  const go = (i) => setPage(Math.max(0, Math.min(PAGES.length - 1, i)));
+  const next = () => {
+    const marked = new Set(read).add(a.title);
+    setRead(marked);
+    try { localStorage.setItem(KEY, JSON.stringify([...marked])); } catch { /* private mode */ }
+    go(page + 1);
+  };
 
   return (
-    <>
-      <div className='kb-tools'>
-        <div className='chips' role='group' aria-label='Topics'>
-          {CATS.map((c) => <button key={c} className={`chip${cat === c ? ' on' : ''}`} onClick={() => setCat(c)}>{c}</button>)}
-        </div>
-        <input className='kb-search' value={q} onChange={(e) => setQ(e.target.value)} placeholder='Search guides' aria-label='Search guides' />
-      </div>
-      <div className='kb-list'>
-        {shown.map((a) => (
-          <details key={a.title} className='kb-item'>
-            <summary><span>{a.title}</span><span className='pill'>{a.cat}</span></summary>
-            <ul className='kb-body'>{a.body.map((line) => <li key={line}>{line}</li>)}</ul>
-          </details>
+    <div className='book'>
+      <nav className='book-left' aria-label='Contents'>
+        <h3>Contents</h3>
+        <Ring value={readCount} max={PAGES.length} />
+        <p className='cap'>guides read</p>
+        {CHAPTERS.map((c, ci) => (
+          <div key={c}>
+            <h4>Chapter {ci + 1}: {c}</h4>
+            <ul>
+              {ARTICLES.filter((x) => x.cat === c).map((x) => (
+                <li key={x.title}>
+                  <button className={x.title === a.title ? 'on' : ''} onClick={() => go(PAGES.indexOf(x))}>{x.title}{read.has(x.title) ? ' ✓' : ''}</button>
+                </li>
+              ))}
+            </ul>
+          </div>
         ))}
-        {!shown.length && <p className='empty'>No guides match your search.</p>}
-      </div>
-    </>
+      </nav>
+      <article className='book-right' key={a.title}>
+        <span className='pill'>{a.cat}</span>
+        <h2>{a.title}</h2>
+        <ul>{a.body.map((line) => <li key={line}>{line}</li>)}</ul>
+        <div className='book-nav'>
+          <button className='btn' onClick={() => go(page - 1)} disabled={page === 0}>← Previous</button>
+          <span className='muted'>Page {page + 1} of {PAGES.length}</span>
+          <button className='btn primary' onClick={next} disabled={page === PAGES.length - 1}>Next page →</button>
+        </div>
+      </article>
+    </div>
   );
 }

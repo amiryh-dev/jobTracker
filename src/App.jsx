@@ -13,13 +13,10 @@ const Layout = lazy(() => import('./components/Layout.jsx'));
 const Dashboard = lazy(() => import('./pages/Dashboard.jsx'));
 const Tracker = lazy(() => import('./pages/Tracker.jsx'));
 const Profile = lazy(() => import('./pages/Profile.jsx'));
-const AllTools = lazy(() => import('./pages/AllTools.jsx'));
+const Toolkit = lazy(() => import('./pages/Toolkit.jsx'));
 const ResumeBuilder = lazy(() => import('./pages/ResumeBuilder.jsx'));
 const JobSearch = lazy(() => import('./pages/JobSearch.jsx'));
 const AIDiscussion = lazy(() => import('./pages/AIDiscussion.jsx'));
-const WeeklyGoals = lazy(() => import('./pages/WeeklyGoals.jsx'));
-const ReferFriend = lazy(() => import('./pages/ReferFriend.jsx'));
-const KnowledgeBase = lazy(() => import('./pages/KnowledgeBase.jsx'));
 const Legal = lazy(() => import('./pages/Legal.jsx'));
 const NotFound = lazy(() => import('./pages/Legal.jsx').then((m) => ({ default: m.NotFound })));
 
@@ -60,13 +57,14 @@ export default function App() {
         <Route path='board' element={<Navigate to='/tracker?tab=board' replace />} />
         <Route path='interviews' element={<Navigate to='/tracker?tab=interviews' replace />} />
         <Route path='profile' element={<Profile />} />
-        <Route path='tools' element={<AllTools />} />
+        <Route path='toolkit' element={<Toolkit />} />
+        <Route path='tools' element={<Navigate to='/toolkit' replace />} />
+        <Route path='weekly-goals' element={<Navigate to='/toolkit?tab=goals' replace />} />
+        <Route path='refer-a-friend' element={<Navigate to='/toolkit?tab=refer' replace />} />
+        <Route path='knowledge-base' element={<Navigate to='/toolkit?tab=guides' replace />} />
         <Route path='resume-builder' element={<ResumeBuilder />} />
         <Route path='job-search' element={<JobSearch />} />
         <Route path='ai-discussion' element={<AIDiscussion />} />
-        <Route path='weekly-goals' element={<WeeklyGoals />} />
-        <Route path='refer-a-friend' element={<ReferFriend />} />
-        <Route path='knowledge-base' element={<KnowledgeBase />} />
       </Route>
       <Route path='*' element={<NotFound />} />
     </Routes>
