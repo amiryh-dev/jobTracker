@@ -5,7 +5,7 @@ const TOOLS = [
   { to: '/', icon: 'squares-four', label: 'Dashboard', desc: 'Charts and stats for your search' },
   { to: '/resume-builder', icon: 'file-text', label: 'Resume Builder', desc: 'Build a resume for each role' },
   { to: '/job-search', icon: 'magnifying-glass', label: 'Job Search', desc: 'Find roles and save them' },
-  { to: '/ai-discussion', icon: 'sparkle', label: 'AI Discussion', desc: 'Chat through your search' },
+  { icon: 'sparkle', label: 'AI Discussion', desc: 'Chat through your search', soon: true },
   { to: '/applications', icon: 'list-bullets', label: 'Applications', desc: 'Every job you saved or applied to' },
   { to: '/board', icon: 'kanban', label: 'Board', desc: 'Drag cards between stages' },
   { to: '/interviews', icon: 'calendar-blank', label: 'Interviews', desc: 'Upcoming interview dates' },

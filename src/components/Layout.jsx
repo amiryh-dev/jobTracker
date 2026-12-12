@@ -84,7 +84,11 @@ export default function Layout() {
           <div className='nav-label'>Application Process</div>
           <Item to='/tracker' icon='kanban' tone='purple' label='Tracker' count={open} arrow />
           <Item to='/job-search' icon='magnifying-glass' tone='blue' label='Job Search' />
-          <Item to='/ai-discussion' icon='sparkle' tone='purple' label='AI Discussion' />
+          <span className='nav-disabled' aria-disabled='true' title='Coming soon'>
+            <span className='tile gray'><Icon name='sparkle' fill /></span>
+            <span>AI Discussion</span>
+            <span className='soon'>Soon</span>
+          </span>
           <span className='nav-disabled' aria-disabled='true' title='Coming soon'>
             <span className='tile gray'><Icon name='puzzle-piece' fill /></span>
             <span>Chrome Extension</span>
