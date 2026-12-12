@@ -63,10 +63,7 @@ export default function Layout() {
     '/interviews': { title: 'Tracker', sub: 'Your board, applications and interviews in one place' },
     '/job-search': { title: 'Job Search', sub: 'Find roles and save them to your board' },
     '/ai-discussion': { title: 'AI Discussion', sub: 'Talk through your search with an AI coach' },
-    '/tools': { title: 'All Tools', sub: 'Everything in Job Tracker in one place' },
-    '/weekly-goals': { title: 'Weekly Goals', sub: 'Set and track your weekly targets' },
-    '/refer-a-friend': { title: 'Refer a Friend', sub: 'Invite friends to sign up' },
-    '/knowledge-base': { title: 'Knowledge Base', sub: 'Guides for every stage of your search' },
+    '/toolkit': { title: 'Toolkit', sub: 'Goals, referrals and guides for your search' },
     '/profile': { title: 'My Profile', sub: 'Manage your account details and password' },
   };
   const page = PAGES[location.pathname] || PAGES['/'];
@@ -93,10 +90,7 @@ export default function Layout() {
             <span>Chrome Extension</span>
             <span className='soon'>Soon</span>
           </span>
-          <Item to='/tools' icon='folder' tone='orange' label='All Tools' />
-          <Item to='/weekly-goals' icon='target' tone='green' label='Weekly Goals' />
-          <Item to='/refer-a-friend' icon='gift' tone='purple' label='Refer a Friend' />
-          <Item to='/knowledge-base' icon='book-open' tone='blue' label='Knowledge Base' />
+          <Item to='/toolkit' icon='folder' tone='orange' label='Toolkit' />
           <div className='nav-label'>Account</div>
           <div className='me hide-sm'>
             <span className='avatar sm' aria-hidden='true'>{user.name[0]?.toUpperCase()}</span>
@@ -109,7 +103,7 @@ export default function Layout() {
         </nav>
         <div className='spacer' />
         <div className='goal'>
-          <b><Link to='/weekly-goals' style={{ textDecoration: 'none' }}>Weekly goal</Link></b>
+          <b><Link to='/toolkit?tab=goals' style={{ textDecoration: 'none' }}>Weekly goal</Link></b>
           <div className='bar' role='progressbar' aria-valuemin={0} aria-valuemax={weeklyGoal} aria-valuenow={sentThisWeek}>
             <i style={{ transform: `scaleX(${Math.min(1, sentThisWeek / weeklyGoal)})` }} />
           </div>
